@@ -14,6 +14,7 @@ from comparison_links import correspondences
 from comparison_notes import notes_for, odar_notes, section_notes
 from layered import layered
 from mustang import mustang
+from purchase_order import FIXTURE as ORDER_FIXTURE, purchase_order_page_body
 from report_version import PROFILE_VERSION, read_report
 from shared_schematron import encode_odar, kosit_report
 
@@ -282,6 +283,10 @@ Select either side to follow field and scope mappings.</p></div></header>
     terms = read_catalog(docs / "model.md")
     check_mapping_links(docs / "mappings", terms)
     build_model_page(output / "model.html", css, terms)
+    order = (PILOT / "fixtures" / ORDER_FIXTURE).read_bytes()
+    output.joinpath("purchase-order.html").write_text(
+        page("XML purchase order", css, purchase_order_page_body(order)), encoding="utf-8", newline="\n",
+    )
     build_three_way(output / "three-way.html", css, terms)
     groups = {}
     for producer, (label, fixtures) in PRODUCERS.items():
@@ -293,7 +298,8 @@ Select either side to follow field and scope mappings.</p></div></header>
         count = len(cases)
         index += (f'<li><a href="{producer}.html"><strong>{html.escape(label)}</strong>'
                   f'<span>{count} pilot {"case" if count == 1 else "cases"}</span></a></li>')
-    index += ('<li><a href="three-way.html"><strong>Two validators with ODAR in the middle</strong></a></li>'
+    index += ('<li><a href="purchase-order.html"><strong>XML purchase order</strong><span>Business rule result in XML and JSON</span></a></li>'
+              '<li><a href="three-way.html"><strong>Two validators with ODAR in the middle</strong></a></li>'
               '<li><a href="model.html"><strong>Semantic data model</strong></a></li></ul></main>')
     output.joinpath("index.html").write_text(page("Report comparisons", css, index),
                                             encoding="utf-8", newline="\n")

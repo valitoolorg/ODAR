@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Order id="DEMO-ORDER-001" currency="EUR">
+  <Line id="1">
+    <Item>Archive boxes</Item>
+    <Quantity>2</Quantity>
+    <UnitPrice>12.50</UnitPrice>
+    <LineAmount>25.00</LineAmount>
+  </Line>
+  <Line id="2">
+    <Item>Document folders</Item>
+    <Quantity>3</Quantity>
+    <UnitPrice>4.50</UnitPrice>
+    <LineAmount>12.00</LineAmount>
+  </Line>
+</Order>

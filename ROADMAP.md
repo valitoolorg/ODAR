@@ -6,7 +6,8 @@ ODAR is at the interoperability pilot stage. The pilot implements report profile
 
 - **Demonstrated.** Documented the valitool report, KoSIT CVR, phive, phorm, Mustang and veraPDF contracts. The feature matrix and bidirectional mappings relate observed capabilities and known gaps to the semantic model. [Feature matrix and mappings](docs/mappings/README.md)
 - **Demonstrated.** Exercised an archival PDF/A document, a JSON configuration document and a hybrid invoice. The examples cover completed, failed, interrupted and skipped checks, repeated failures, incomplete location lists and the distinction between validation results and intake decisions. [Pilot fixtures and results](pilot/README.md#fixtures-and-observed-results)
-- **Open.** Add an XML purchase order to exercise a non-invoice XML business document. Invite external validator maintainers to review mappings and record decisions on profile and identifier maintenance in public issues.
+- **Demonstrated.** Added a synthetic XML purchase order with a line amount check and XML/JSON round-trip evidence. [Purchase order pilot](pilot/README.md#xml-purchase-order)
+- **Open.** Invite external validator maintainers to review mappings and record decisions on profile and identifier maintenance in public issues.
 
 ## 2. Validate the common model and bindings
 

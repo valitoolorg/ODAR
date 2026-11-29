@@ -13,7 +13,7 @@ def build_mapping_pages(output, css, markdown):
     link_targets = {**routes, "../model.md": "model.html", "../../pilot/shared-schematron.md": "return-export.html"}
     nav = (
         '<nav aria-label="Mapping navigation">'
-        '<a href="mappings.html">All mappings</a><a href="model.html">Semantic data model</a>'
+        '<a href="mapping-features.html">Feature matrix</a><a href="mappings.html">All mappings</a><a href="model.html">Semantic data model</a>'
         '<a href="three-way.html">Three-way comparison</a></nav>'
     )
     for filename, route in routes.items():

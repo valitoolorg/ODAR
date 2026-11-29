@@ -13,6 +13,7 @@ from build_intake_page import verify_decision_batch
 from execution import Execution
 from finding_evidence import source_finding
 from json_schema_report import json_schema_report
+from purchase_order import FIXTURE as ORDER_FIXTURE, purchase_order_report
 from layered import layered
 from location_coverage import CASE as LOCATION_CASE, verify_location_coverage, verify_pdf_location_replays
 from render_matrix import verify_matrix
@@ -504,6 +505,33 @@ def main():
                 for place in places), "phorm PDF provenance or absent counts and coverage changed")
     names.append("phorm-pdf")
     names.extend(verify_json_schema(FIXTURES / "json-schema", args.output))
+    order = (FIXTURES / ORDER_FIXTURE).read_bytes()
+    order_report = read_report(write_pair(args.output, "purchase-order", purchase_order_report(order)))
+    finding, = order_report.findall("x:detection", NS)
+    location = finding.find("x:location", NS)
+    check = order_report.find("x:metadata/x:supplemental/o:check", NS)
+    document = order_report.find("x:metadata/x:document", NS)
+    order_digest = order_report.find("x:digest", NS)
+    artifact = order_report.find("x:metadata/x:supplemental/o:artifactHash", NS)
+    require(artifact.get("algorithm") == "sha-256" and artifact.get("subjectRefs") == "input"
+            and artifact.text == hashlib.sha256(order).hexdigest(), "Purchase order hash changed")
+    require(document.get("href") == ORDER_FIXTURE and location.get("href") == ORDER_FIXTURE
+            and check.get("subjectRefs") == "input", "Purchase order document reference changed")
+    rule, = order_report.findall("x:metadata/x:supplemental/o:ruleResults/o:rule", NS)
+    require(check.get("ruleRef") == rule.get(qualified(XML, "id")) == "PO-LINE-AMOUNT"
+            and check.get("kind") == "business-rule" and check.get("state") == "completed"
+            and check.get("outcome") == "failed" and order_digest.get("valid") == "false",
+            "Purchase order execution or technical outcome changed")
+    require(finding.get("code") == "PO-LINE-AMOUNT" and finding.get("severity") == "error"
+            and location.get("xpath") == "/Order/Line[2]/LineAmount"
+            and "13.50 EUR" in finding.findtext("x:message", namespaces=NS),
+            "Purchase order rule or location changed")
+    corrected = read_report(purchase_order_report(order.replace(b">12.00<", b">13.50<")))
+    require(corrected.find("x:digest", NS).get("valid") == "true"
+            and not corrected.findall("x:detection", NS), "Corrected order was not accepted by the rule")
+    names.append("purchase-order")
+    print("XML purchase order: check, rule, XPath and document evidence survived the round trip.")
+
     batch_xml, _, batch_rows = verify_decision_batch(FIXTURES)
     write_pair(args.output, "batch-intake", batch_xml)
     names.append("batch-intake")

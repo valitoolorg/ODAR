@@ -4,7 +4,7 @@ This pilot tests a profile of upstream XVRL using its existing extension points.
 
 ## Run the verification
 
-Use Python 3.10 or later, Java, and the two pinned files below. The runner verifies the SHA-256 of the dependencies and the checked-in CVR and phorm fixtures, writes twenty-seven XML/JSON pairs and twenty-seven reverse conversions, and fails if source assertions, binding semantics, or grammar validation regress. A separate check exercises 13 native re-exports and reimports across KoSIT CVR, phive, phorm, Mustang, veraPDF and the JSON Schema pilot, then compares their ODAR semantics. The dependencies are downloaded separately from the repository. [Upstream XVRL grammar](https://codeberg.org/XProc/xvrl/src/commit/019b7cd71d6f0b8a3aa1b3564247baad179b91ca/src/main/schema/xvrl.rnc) · [Jing 20241231](https://repo.maven.apache.org/maven2/org/relaxng/jing/20241231/)
+Use Python 3.10 or later, Java, and the two pinned files below. The runner verifies the SHA-256 of the dependencies and the checked-in CVR and phorm fixtures, writes twenty-eight XML/JSON pairs and twenty-eight reverse conversions, and fails if source assertions, binding semantics, or grammar validation regress. A separate check exercises 13 native re-exports and reimports across KoSIT CVR, phive, phorm, Mustang, veraPDF and the JSON Schema pilot, then compares their ODAR semantics. The dependencies are downloaded separately from the repository. [Upstream XVRL grammar](https://codeberg.org/XProc/xvrl/src/commit/019b7cd71d6f0b8a3aa1b3564247baad179b91ca/src/main/schema/xvrl.rnc) · [Jing 20241231](https://repo.maven.apache.org/maven2/org/relaxng/jing/20241231/)
 
 ```sh
 curl -fL https://codeberg.org/XProc/xvrl/raw/commit/019b7cd71d6f0b8a3aa1b3564247baad179b91ca/src/main/schema/xvrl.rnc -o /path/to/xvrl.rnc
@@ -35,6 +35,12 @@ python -B pilot/capture/json_schema_config.py --output pilot/output/json-schema-
 ```
 
 The main verifier replays the checked-in captures without the validator dependency. The interactive comparisons currently cover the native XML examples.
+
+## XML purchase order
+
+The [synthetic XML order](fixtures/purchase-order.xml) uses a small demo vocabulary. The [executable check](purchase_order.py) evaluates whether each line amount equals quantity multiplied by unit price. The first line passes. The second reports EUR 12.00 where EUR 13.50 is expected.
+
+The ODAR round trip preserves the document reference and SHA-256, the single-rule check scope and completed/failed state, the technical digest, rule code, severity, message and XPath. The verifier also checks that the finding clears when the line amount is corrected. Open **XML purchase order** from the Pages introduction to view the input and both report representations.
 
 ## Shared report renderer
 
@@ -86,7 +92,7 @@ Both KoSIT CVRs are unmodified upstream test fixtures at commit `a6c34994c2fdeff
 
 The veraPDF input is an original, synthetic one-page archive candidate with the text “ODAR archival sample.” Generate it with `python pilot/make_archival_input.py archival-sample.pdf` and run `verapdf --format xml -f 1b archival-sample.pdf`. Its SHA-256 is `0a6a3b93b7b4030b6bd6ed83120716e9c095411d0935a14b49967791db90bf1d`. The stored native output retains the actual run timings and rule messages. The fixture records only the basename for the input path. A rerun produces fresh timing values and may order the rules differently. [veraPDF CLI report formats](https://docs.verapdf.org/cli/validation/)
 
-All twenty-seven generated reports and all twenty-seven XML reconstructions pass the unmodified pinned XVRL grammar under Jing. The runner checks a core-only reader's view of the findings and applies executable checks for the profile references and source assertions. Validation also records the expected failure of the raw completed CVR so it cannot be mistaken for a native XVRL instance conforming to the pinned grammar.
+All twenty-eight generated reports and all twenty-eight XML reconstructions pass the unmodified pinned XVRL grammar under Jing. The runner checks a core-only reader's view of the findings and applies executable checks for the profile references and source assertions. Validation also records the expected failure of the raw completed CVR so it cannot be mistaken for a native XVRL instance conforming to the pinned grammar.
 
 ## phive, phorm and Mustang
 
