@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<validationReport xmlns="urn:valitool.org:validationreport:2p17">
+  <fileName>synthetic-sbd.xml</fileName>
+  <documentNumber>ODAR-SBD-DEMO</documentNumber>
+  <documentDateTime>2026-09-08</documentDateTime>
+  <documentSeller>Synthetic Supplier</documentSeller>
+  <documentSellerCountry>DE</documentSellerCountry>
+  <checkDateTime>2026-11-27T12:00:00+01:00</checkDateTime>
+  <checkMode>XML_ONLY</checkMode>
+  <languageCode>en</languageCode>
+  <checkerVersionXML>pilot-source</checkerVersionXML>
+  <disclaimer>Synthetic report for interoperability exercises.</disclaimer>
+  <isValid>false</isValid>
+  <exitCode>16</exitCode>
+  <validationDetailsEmbedding>
+    <guidelineFromXML>urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</guidelineFromXML>
+    <versionFromXML>3.0.21</versionFromXML>
+    <versionCode>PB-3p0p21-UI</versionCode>
+    <documentTypeFromXML>INVOICE</documentTypeFromXML>
+    <variantFromXML>PEPPOL</variantFromXML>
+  </validationDetailsEmbedding>
+  <validationDetailsXML>
+    <hasWarnings>true</hasWarnings>
+    <isValidSchema>true</isValidSchema>
+    <details>
+      <errorType>2</errorType>
+      <errorCategory>6000</errorCategory>
+      <errorDescription>The header does not conform to the SBDH schema.</errorDescription>
+      <errorNumber>3001</errorNumber>
+      <errorCode>VD-Valitool-171</errorCode>
+      <errorProfile>0</errorProfile>
+      <lineNumber>5</lineNumber>
+      <columnNumber>12</columnNumber>
+    </details>
+    <details>
+      <errorType>1</errorType>
+      <errorCategory>6000</errorCategory>
+      <errorDescription>The envelope document identifier disagrees with the payload customization identifier.</errorDescription>
+      <errorNumber>3007</errorNumber>
+      <errorCode>VD-Valitool-172</errorCode>
+      <errorProfile>0</errorProfile>
+    </details>
+    <details>
+      <errorType>1</errorType>
+      <errorCategory>6000</errorCategory>
+      <errorDescription>The envelope process identifier disagrees with the payload profile identifier.</errorDescription>
+      <errorNumber>3007</errorNumber>
+      <errorCode>VD-Valitool-173</errorCode>
+      <errorProfile>0</errorProfile>
+    </details>
+    <details>
+      <errorType>2</errorType>
+      <errorCategory>6000</errorCategory>
+      <errorDescription>The envelope receiver differs from the payload buyer endpoint.</errorDescription>
+      <errorNumber>3007</errorNumber>
+      <errorCode>BR-SBDH-1</errorCode>
+      <errorProfile>0</errorProfile>
+    </details>
+    <details>
+      <errorType>2</errorType>
+      <errorCategory>6000</errorCategory>
+      <errorDescription>The envelope sender differs from the payload seller endpoint.</errorDescription>
+      <errorNumber>3007</errorNumber>
+      <errorCode>BR-SBDH-2</errorCode>
+      <errorProfile>0</errorProfile>
+    </details>
+  </validationDetailsXML>
+</validationReport>

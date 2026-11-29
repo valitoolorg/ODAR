@@ -1,0 +1,1379 @@
+openapi: 3.1.1
+info:
+  title: ODAR Batch Intake API
+  version: 0.1.0
+  description: |-
+    Loopback prototype for a trusted receiving integration. It applies the versioned intake policy to existing ODAR evidence reports and retains batches in memory. Successful requests can contain accept, reject and manual-review decisions. Each decision identifies the document, scope, reason and evidence report.
+
+    Start the prototype with python -B pilot/batch_api.py --port 8080 --demo and open http://127.0.0.1:8080/docs. The preloaded batch makes both GET examples executable immediately. To try a new batch, send POST with an HTTP client and use the identifier from its Location header for the next GET.
+servers:
+- url: '{origin}'
+  description: Local prototype or your ODAR API origin
+  variables:
+    origin:
+      default: http://127.0.0.1:8080
+      description: Absolute origin of the running API, including its port if required.
+paths:
+  /batches:
+    post:
+      operationId: createBatch
+      summary: Create and immediately assess a batch
+      description: |-
+        Submit up to 32 ODAR evidence reports and at most 4 MiB. Confirm the required scope only when the receiving integration can establish it. Choose XML or JSON with Accept. JSON is the default.
+
+        Assign a unique documentId to each item. The report must use the ODAR JSON tree binding and identify exactly one document. A completed request returns 201 even when individual documents are rejected or sent for review.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BatchSubmission'
+            examples:
+              singleDocument:
+                summary: One document with a confirmed scope
+                value:
+                  items:
+                  - documentId: doc-001
+                    scopeRef: urn:odar:demo:scope:xml-scenario
+                    scopeConfirmed: true
+                    report:
+                      binding: odar-xvrl-tree/0.1
+                      root:
+                        namespace: http://www.xproc.org/ns/xvrl
+                        name: report
+                        attributes:
+                        - - urn:example:odar:xvrl-pilot:0.1
+                          - odar:profileVersion
+                          - 0.10.0
+                        - - http://www.w3.org/2000/xmlns/
+                          - xmlns
+                          - http://www.xproc.org/ns/xvrl
+                        - - http://www.w3.org/2000/xmlns/
+                          - xmlns:odar
+                          - urn:example:odar:xvrl-pilot:0.1
+                        content:
+                        - element:
+                            namespace: http://www.xproc.org/ns/xvrl
+                            name: metadata
+                            attributes: []
+                            content:
+                            - element:
+                                namespace: http://www.xproc.org/ns/xvrl
+                                name: document
+                                attributes:
+                                - - null
+                                  - href
+                                  - example.xml
+                                - - http://www.w3.org/XML/1998/namespace
+                                  - xml:id
+                                  - input
+                                content: []
+                        - element:
+                            namespace: http://www.xproc.org/ns/xvrl
+                            name: digest
+                            attributes:
+                            - - null
+                              - valid
+                              - 'true'
+                            content: []
+      responses:
+        '201':
+          $ref: '#/components/responses/BatchCreated'
+        '400':
+          $ref: '#/components/responses/InvalidBatch'
+        '406':
+          $ref: '#/components/responses/NotAcceptable'
+        '411':
+          $ref: '#/components/responses/LengthRequired'
+        '413':
+          $ref: '#/components/responses/SubmissionTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedSubmission'
+        '503':
+          $ref: '#/components/responses/BatchStorageFull'
+  /batches/{batchId}:
+    parameters:
+    - $ref: '#/components/parameters/BatchId'
+    get:
+      operationId: getBatch
+      summary: Retrieve the assessed batch
+      description: |-
+        Use the Location header returned by POST. Choose XML or JSON with Accept. JSON is the default.
+
+        The prefilled values address the demo server started with --demo. For a new batch, use the batch identifier from Location and follow the reportRef of the item.
+      responses:
+        '200':
+          $ref: '#/components/responses/BatchResult'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '406':
+          $ref: '#/components/responses/NotAcceptable'
+  /batches/{batchId}/items/{documentId}/report:
+    parameters:
+    - $ref: '#/components/parameters/BatchId'
+    - $ref: '#/components/parameters/DocumentId'
+    get:
+      operationId: getEvidenceReport
+      summary: Retrieve the evidence for one document
+      description: |-
+        Follow the decision’s reportRef. The response identifies the same original ODAR evidence in the selected binding. Choose XML or JSON with Accept. JSON is the default.
+
+        The prefilled values address the demo server started with --demo. For a new batch, use the batch identifier from Location and follow the reportRef of the item.
+      responses:
+        '200':
+          $ref: '#/components/responses/EvidenceReport'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '406':
+          $ref: '#/components/responses/NotAcceptable'
+components:
+  parameters:
+    BatchId:
+      name: batchId
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: ^[a-f0-9]{32}$
+        default: '00000000000000000000000000000001'
+      description: Use the identifier from the Location header. The default identifies the preloaded demo
+        batch.
+    DocumentId:
+      name: documentId
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: ^[A-Za-z_][A-Za-z0-9_.-]*$
+        default: doc-001
+      description: The original documentId from the submission. Use doc-001 for the preloaded demo.
+  headers:
+    CacheControl:
+      required: true
+      description: Batch and evidence responses are not stored by HTTP caches.
+      schema:
+        const: no-store
+    VaryAccept:
+      required: true
+      description: The response representation varies by the Accept header.
+      schema:
+        const: Accept
+    BatchLocation:
+      required: true
+      description: Relative path to the newly created batch.
+      schema:
+        type: string
+        pattern: ^/batches/[a-f0-9]{32}$
+  responses:
+    BatchCreated:
+      description: The batch has been assessed. All per-document decisions are available.
+      headers:
+        Cache-Control:
+          $ref: '#/components/headers/CacheControl'
+        Vary:
+          $ref: '#/components/headers/VaryAccept'
+        Location:
+          $ref: '#/components/headers/BatchLocation'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ODARTree'
+          examples:
+            oneDocument:
+              summary: One accepted document
+              value:
+                binding: odar-xvrl-tree/0.1
+                root:
+                  namespace: http://www.xproc.org/ns/xvrl
+                  name: reports
+                  attributes:
+                  - - urn:example:odar:xvrl-pilot:0.1
+                    - odar:profileVersion
+                    - 0.10.0
+                  - - http://www.w3.org/2000/xmlns/
+                    - xmlns
+                    - http://www.xproc.org/ns/xvrl
+                  - - http://www.w3.org/2000/xmlns/
+                    - xmlns:odar
+                    - urn:example:odar:xvrl-pilot:0.1
+                  content:
+                  - text: "\n  "
+                  - element:
+                      namespace: http://www.xproc.org/ns/xvrl
+                      name: metadata
+                      attributes: []
+                      content:
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: supplemental
+                          attributes: []
+                          content:
+                          - text: "\n      "
+                          - element:
+                              namespace: urn:example:odar:xvrl-pilot:0.1
+                              name: odar:decisionBatch
+                              attributes:
+                              - - null
+                                - batchId
+                                - '00000000000000000000000000000001'
+                              - - null
+                                - policy
+                                - urn:odar:policy:intake:1
+                              content: []
+                          - text: "\n    "
+                      - text: "\n  "
+                  - text: "\n  "
+                  - element:
+                      namespace: http://www.xproc.org/ns/xvrl
+                      name: report
+                      attributes: []
+                      content:
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: metadata
+                          attributes: []
+                          content:
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: document
+                              attributes:
+                              - - null
+                                - href
+                                - example.xml
+                              - - http://www.w3.org/XML/1998/namespace
+                                - xml:id
+                                - doc-001
+                              content: []
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: supplemental
+                              attributes: []
+                              content:
+                              - text: "\n        "
+                              - element:
+                                  namespace: urn:example:odar:xvrl-pilot:0.1
+                                  name: odar:intakeDecision
+                                  attributes:
+                                  - - null
+                                    - disposition
+                                    - accept
+                                  - - null
+                                    - documentRef
+                                    - doc-001
+                                  - - null
+                                    - reasonCode
+                                    - required-checks-passed
+                                  - - null
+                                    - reportRef
+                                    - /batches/00000000000000000000000000000001/items/doc-001/report
+                                  - - null
+                                    - scopeConfirmed
+                                    - 'true'
+                                  - - null
+                                    - scopeRef
+                                    - urn:odar:demo:scope:xml-scenario
+                                  content: []
+                              - text: "\n      "
+                          - text: "\n    "
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: digest
+                          attributes:
+                          - - null
+                            - valid
+                            - 'true'
+                          content: []
+                      - text: "\n  "
+                  - text: |2+
+
+        application/xml:
+          schema:
+            $ref: '#/components/schemas/BatchXML'
+          examples:
+            oneDocument:
+              summary: One accepted document
+              value: |-
+                <?xml version='1.0' encoding='utf-8'?>
+                <reports xmlns="http://www.xproc.org/ns/xvrl" xmlns:odar="urn:example:odar:xvrl-pilot:0.1" odar:profileVersion="0.10.0">
+                  <metadata>
+                    <supplemental>
+                      <odar:decisionBatch batchId="00000000000000000000000000000001" policy="urn:odar:policy:intake:1" />
+                    </supplemental>
+                  </metadata>
+                  <report>
+                    <metadata>
+                      <document xml:id="doc-001" href="example.xml" />
+                      <supplemental>
+                        <odar:intakeDecision documentRef="doc-001" reportRef="/batches/00000000000000000000000000000001/items/doc-001/report" scopeRef="urn:odar:demo:scope:xml-scenario" scopeConfirmed="true" disposition="accept" reasonCode="required-checks-passed" />
+                      </supplemental>
+                    </metadata>
+                    <digest valid="true" />
+                  </report>
+                </reports>
+    BatchResult:
+      description: The previously assessed batch and its per-document decisions.
+      headers:
+        Cache-Control:
+          $ref: '#/components/headers/CacheControl'
+        Vary:
+          $ref: '#/components/headers/VaryAccept'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ODARTree'
+          examples:
+            demoBatch:
+              summary: Three decisions from the preloaded demo
+              value:
+                binding: odar-xvrl-tree/0.1
+                root:
+                  namespace: http://www.xproc.org/ns/xvrl
+                  name: reports
+                  attributes:
+                  - - urn:example:odar:xvrl-pilot:0.1
+                    - odar:profileVersion
+                    - 0.10.0
+                  - - http://www.w3.org/2000/xmlns/
+                    - xmlns
+                    - http://www.xproc.org/ns/xvrl
+                  - - http://www.w3.org/2000/xmlns/
+                    - xmlns:odar
+                    - urn:example:odar:xvrl-pilot:0.1
+                  content:
+                  - text: "\n  "
+                  - element:
+                      namespace: http://www.xproc.org/ns/xvrl
+                      name: metadata
+                      attributes: []
+                      content:
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: supplemental
+                          attributes: []
+                          content:
+                          - text: "\n      "
+                          - element:
+                              namespace: urn:example:odar:xvrl-pilot:0.1
+                              name: odar:decisionBatch
+                              attributes:
+                              - - null
+                                - batchId
+                                - '00000000000000000000000000000001'
+                              - - null
+                                - policy
+                                - urn:odar:policy:intake:1
+                              content: []
+                          - text: "\n    "
+                      - text: "\n  "
+                  - text: "\n  "
+                  - element:
+                      namespace: http://www.xproc.org/ns/xvrl
+                      name: report
+                      attributes: []
+                      content:
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: metadata
+                          attributes: []
+                          content:
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: document
+                              attributes:
+                              - - null
+                                - href
+                                - simple.xml
+                              - - http://www.w3.org/XML/1998/namespace
+                                - xml:id
+                                - doc-001
+                              content: []
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: supplemental
+                              attributes: []
+                              content:
+                              - text: "\n        "
+                              - element:
+                                  namespace: urn:example:odar:xvrl-pilot:0.1
+                                  name: odar:intakeDecision
+                                  attributes:
+                                  - - null
+                                    - disposition
+                                    - accept
+                                  - - null
+                                    - documentRef
+                                    - doc-001
+                                  - - null
+                                    - reasonCode
+                                    - required-checks-passed
+                                  - - null
+                                    - reportRef
+                                    - /batches/00000000000000000000000000000001/items/doc-001/report
+                                  - - null
+                                    - scopeConfirmed
+                                    - 'true'
+                                  - - null
+                                    - scopeRef
+                                    - urn:odar:demo:scope:xml-scenario
+                                  content: []
+                              - text: "\n      "
+                          - text: "\n    "
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: digest
+                          attributes:
+                          - - null
+                            - valid
+                            - 'true'
+                          content: []
+                      - text: "\n  "
+                  - text: "\n  "
+                  - element:
+                      namespace: http://www.xproc.org/ns/xvrl
+                      name: report
+                      attributes: []
+                      content:
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: metadata
+                          attributes: []
+                          content:
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: document
+                              attributes:
+                              - - null
+                                - href
+                                - archival-sample.pdf
+                              - - http://www.w3.org/XML/1998/namespace
+                                - xml:id
+                                - doc-002
+                              content: []
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: supplemental
+                              attributes: []
+                              content:
+                              - text: "\n        "
+                              - element:
+                                  namespace: urn:example:odar:xvrl-pilot:0.1
+                                  name: odar:intakeDecision
+                                  attributes:
+                                  - - null
+                                    - disposition
+                                    - reject
+                                  - - null
+                                    - documentRef
+                                    - doc-002
+                                  - - null
+                                    - reasonCode
+                                    - required-check-failed
+                                  - - null
+                                    - reportRef
+                                    - /batches/00000000000000000000000000000001/items/doc-002/report
+                                  - - null
+                                    - scopeConfirmed
+                                    - 'true'
+                                  - - null
+                                    - scopeRef
+                                    - urn:odar:demo:scope:pdfa-1b
+                                  content: []
+                              - text: "\n      "
+                          - text: "\n    "
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: digest
+                          attributes:
+                          - - null
+                            - valid
+                            - 'false'
+                          content: []
+                      - text: "\n  "
+                  - text: "\n  "
+                  - element:
+                      namespace: http://www.xproc.org/ns/xvrl
+                      name: report
+                      attributes: []
+                      content:
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: metadata
+                          attributes: []
+                          content:
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: document
+                              attributes:
+                              - - null
+                                - href
+                                - config.json
+                              - - http://www.w3.org/XML/1998/namespace
+                                - xml:id
+                                - doc-003
+                              content: []
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: supplemental
+                              attributes: []
+                              content:
+                              - text: "\n        "
+                              - element:
+                                  namespace: urn:example:odar:xvrl-pilot:0.1
+                                  name: odar:intakeDecision
+                                  attributes:
+                                  - - null
+                                    - disposition
+                                    - manual-review
+                                  - - null
+                                    - documentRef
+                                    - doc-003
+                                  - - null
+                                    - reasonCode
+                                    - incomplete-execution
+                                  - - null
+                                    - reportRef
+                                    - /batches/00000000000000000000000000000001/items/doc-003/report
+                                  - - null
+                                    - scopeConfirmed
+                                    - 'true'
+                                  - - null
+                                    - scopeRef
+                                    - urn:odar:demo:scope:configuration-schema
+                                  content: []
+                              - text: "\n      "
+                          - text: "\n    "
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: digest
+                          attributes:
+                          - - null
+                            - valid
+                            - partial
+                          content: []
+                      - text: "\n  "
+                  - text: |2+
+
+        application/xml:
+          schema:
+            $ref: '#/components/schemas/BatchXML'
+          examples:
+            demoBatch:
+              summary: Three decisions from the preloaded demo
+              value: |-
+                <?xml version='1.0' encoding='utf-8'?>
+                <reports xmlns="http://www.xproc.org/ns/xvrl" xmlns:odar="urn:example:odar:xvrl-pilot:0.1" odar:profileVersion="0.10.0">
+                  <metadata>
+                    <supplemental>
+                      <odar:decisionBatch batchId="00000000000000000000000000000001" policy="urn:odar:policy:intake:1" />
+                    </supplemental>
+                  </metadata>
+                  <report>
+                    <metadata>
+                      <document xml:id="doc-001" href="simple.xml" />
+                      <supplemental>
+                        <odar:intakeDecision documentRef="doc-001" reportRef="/batches/00000000000000000000000000000001/items/doc-001/report" scopeRef="urn:odar:demo:scope:xml-scenario" scopeConfirmed="true" disposition="accept" reasonCode="required-checks-passed" />
+                      </supplemental>
+                    </metadata>
+                    <digest valid="true" />
+                  </report>
+                  <report>
+                    <metadata>
+                      <document xml:id="doc-002" href="archival-sample.pdf" />
+                      <supplemental>
+                        <odar:intakeDecision documentRef="doc-002" reportRef="/batches/00000000000000000000000000000001/items/doc-002/report" scopeRef="urn:odar:demo:scope:pdfa-1b" scopeConfirmed="true" disposition="reject" reasonCode="required-check-failed" />
+                      </supplemental>
+                    </metadata>
+                    <digest valid="false" />
+                  </report>
+                  <report>
+                    <metadata>
+                      <document xml:id="doc-003" href="config.json" />
+                      <supplemental>
+                        <odar:intakeDecision documentRef="doc-003" reportRef="/batches/00000000000000000000000000000001/items/doc-003/report" scopeRef="urn:odar:demo:scope:configuration-schema" scopeConfirmed="true" disposition="manual-review" reasonCode="incomplete-execution" />
+                      </supplemental>
+                    </metadata>
+                    <digest valid="partial" />
+                  </report>
+                </reports>
+    EvidenceReport:
+      description: Original technical evidence for the referenced document.
+      headers:
+        Cache-Control:
+          $ref: '#/components/headers/CacheControl'
+        Vary:
+          $ref: '#/components/headers/VaryAccept'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ODARTree'
+          examples:
+            passingReport:
+              value:
+                binding: odar-xvrl-tree/0.1
+                root:
+                  namespace: http://www.xproc.org/ns/xvrl
+                  name: report
+                  attributes:
+                  - - urn:example:odar:xvrl-pilot:0.1
+                    - odar:profileVersion
+                    - 0.10.0
+                  - - http://www.w3.org/2000/xmlns/
+                    - xmlns
+                    - http://www.xproc.org/ns/xvrl
+                  - - http://www.w3.org/2000/xmlns/
+                    - xmlns:odar
+                    - urn:example:odar:xvrl-pilot:0.1
+                  content:
+                  - element:
+                      namespace: http://www.xproc.org/ns/xvrl
+                      name: metadata
+                      attributes: []
+                      content:
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: document
+                          attributes:
+                          - - null
+                            - href
+                            - example.xml
+                          - - http://www.w3.org/XML/1998/namespace
+                            - xml:id
+                            - input
+                          content: []
+                  - element:
+                      namespace: http://www.xproc.org/ns/xvrl
+                      name: digest
+                      attributes:
+                      - - null
+                        - valid
+                        - 'true'
+                      content: []
+            demoEvidence:
+              summary: Preloaded evidence for doc-001
+              value:
+                binding: odar-xvrl-tree/0.1
+                root:
+                  namespace: http://www.xproc.org/ns/xvrl
+                  name: reports
+                  attributes:
+                  - - urn:conformatron:cvr:draft
+                    - cvr:conformant
+                    - 'true'
+                  - - urn:conformatron:cvr:draft
+                    - cvr:status
+                    - COMPLETED
+                  - - urn:example:odar:xvrl-pilot:0.1
+                    - odar:profileVersion
+                    - 0.10.0
+                  - - http://www.w3.org/2000/xmlns/
+                    - xmlns
+                    - http://www.xproc.org/ns/xvrl
+                  - - http://www.w3.org/2000/xmlns/
+                    - xmlns:cvr
+                    - urn:conformatron:cvr:draft
+                  - - http://www.w3.org/2000/xmlns/
+                    - xmlns:odar
+                    - urn:example:odar:xvrl-pilot:0.1
+                  content:
+                  - text: "\n  "
+                  - element:
+                      namespace: http://www.xproc.org/ns/xvrl
+                      name: metadata
+                      attributes: []
+                      content:
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: timestamp
+                          attributes: []
+                          content:
+                          - text: '2026-09-06T00:00:00+02:00'
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: validator
+                          attributes:
+                          - - null
+                            - name
+                            - KoSIT XML Validator (canonical pipeline)
+                          - - null
+                            - version
+                            - 2.0.0-SNAPSHOT
+                          content: []
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: document
+                          attributes:
+                          - - null
+                            - href
+                            - simple.xml
+                          content: []
+                      - text: "\n  "
+                  - text: "\n  "
+                  - element:
+                      namespace: http://www.xproc.org/ns/xvrl
+                      name: report
+                      attributes: []
+                      content:
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: metadata
+                          attributes: []
+                          content:
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: creator
+                              attributes:
+                              - - null
+                                - name
+                                - parse-document
+                              content: []
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: timestamp
+                              attributes: []
+                              content:
+                              - text: '2026-09-06T00:00:00+02:00'
+                          - text: "\n    "
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: digest
+                          attributes:
+                          - - null
+                            - valid
+                            - 'true'
+                          content: []
+                      - text: "\n  "
+                  - text: "\n  "
+                  - element:
+                      namespace: http://www.xproc.org/ns/xvrl
+                      name: report
+                      attributes: []
+                      content:
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: metadata
+                          attributes: []
+                          content:
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: creator
+                              attributes:
+                              - - null
+                                - name
+                                - prepare-rules
+                              content: []
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: timestamp
+                              attributes: []
+                              content:
+                              - text: '2026-09-06T00:00:00+02:00'
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: validator
+                              attributes:
+                              - - null
+                                - name
+                                - schxslt
+                              content: []
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: supplemental
+                              attributes:
+                              - - null
+                                - role
+                                - odar-additional-validator
+                              content:
+                              - element:
+                                  namespace: urn:example:odar:xvrl-pilot:0.1
+                                  name: odar:additionalValidator
+                                  attributes:
+                                  - - null
+                                    - name
+                                    - Saxon
+                                  - - null
+                                    - version
+                                    - '12.10'
+                                  content: []
+                          - text: "\n    "
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: detection
+                          attributes:
+                          - - urn:conformatron:cvr:draft
+                            - cvr:artifact-id
+                            - simple.sch
+                          content:
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: context
+                              attributes: []
+                              content:
+                              - text: "\n        "
+                              - element:
+                                  namespace: http://www.xproc.org/ns/xvrl
+                                  name: location
+                                  attributes:
+                                  - - null
+                                    - href
+                                    - simple.sch
+                                  content: []
+                              - text: "\n      "
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: message
+                              attributes: []
+                              content:
+                              - text: Compiled (Schematron via schxslt)
+                          - text: "\n    "
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: digest
+                          attributes:
+                          - - null
+                            - valid
+                            - 'true'
+                          content: []
+                      - text: "\n  "
+                  - text: "\n  "
+                  - element:
+                      namespace: http://www.xproc.org/ns/xvrl
+                      name: report
+                      attributes: []
+                      content:
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: metadata
+                          attributes: []
+                          content:
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: creator
+                              attributes:
+                              - - null
+                                - name
+                                - apply-rules
+                              content: []
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: timestamp
+                              attributes: []
+                              content:
+                              - text: '2026-09-06T00:00:00+02:00'
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: schema
+                              attributes:
+                              - - urn:conformatron:cvr:draft
+                                - cvr:phase
+                                - '#ALL'
+                              - - null
+                                - href
+                                - simple.sch
+                              - - null
+                                - schematypens
+                                - http://purl.oclc.org/dsdl/schematron
+                              content: []
+                          - text: "\n    "
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: detection
+                          attributes:
+                          - - null
+                            - code
+                            - content-1
+                          - - null
+                            - severity
+                            - info
+                          content:
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: context
+                              attributes: []
+                              content:
+                              - text: "\n        "
+                              - element:
+                                  namespace: http://www.xproc.org/ns/xvrl
+                                  name: location
+                                  attributes:
+                                  - - null
+                                    - xpath
+                                    - /*:simple[1]
+                                  content: []
+                              - text: "\n      "
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: message
+                              attributes: []
+                              content:
+                              - text: Downgraded finding
+                          - text: "\n    "
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: digest
+                          attributes:
+                          - - null
+                            - valid
+                            - 'true'
+                          content: []
+                      - text: "\n  "
+                  - text: "\n  "
+                  - element:
+                      namespace: http://www.xproc.org/ns/xvrl
+                      name: report
+                      attributes: []
+                      content:
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: metadata
+                          attributes: []
+                          content:
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: creator
+                              attributes:
+                              - - null
+                                - name
+                                - compute-conformance
+                              content: []
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: timestamp
+                              attributes: []
+                              content:
+                              - text: '2026-09-06T00:00:00+02:00'
+                          - text: "\n    "
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: detection
+                          attributes:
+                          - - urn:conformatron:cvr:draft
+                            - cvr:conformance
+                            - CONFORMANT
+                          - - urn:conformatron:cvr:draft
+                            - cvr:target-id
+                            - Simple
+                          content:
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: message
+                              attributes: []
+                              content:
+                              - text: Target 'Simple' conformant
+                          - text: "\n    "
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: digest
+                          attributes:
+                          - - null
+                            - valid
+                            - 'true'
+                          content: []
+                      - text: "\n  "
+                  - text: "\n  "
+                  - element:
+                      namespace: http://www.xproc.org/ns/xvrl
+                      name: report
+                      attributes: []
+                      content:
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: metadata
+                          attributes: []
+                          content:
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: creator
+                              attributes:
+                              - - null
+                                - name
+                                - decision-recommendation
+                              content: []
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: timestamp
+                              attributes: []
+                              content:
+                              - text: '2026-09-06T00:00:00+02:00'
+                          - text: "\n    "
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: detection
+                          attributes:
+                          - - urn:conformatron:cvr:draft
+                            - cvr:decision
+                            - ACCEPT
+                          content:
+                          - text: "\n      "
+                          - element:
+                              namespace: http://www.xproc.org/ns/xvrl
+                              name: message
+                              attributes: []
+                              content:
+                              - text: 'All 1 conformance target(s) conformant: Simple'
+                          - text: "\n    "
+                      - text: "\n    "
+                      - element:
+                          namespace: http://www.xproc.org/ns/xvrl
+                          name: digest
+                          attributes:
+                          - - null
+                            - valid
+                            - 'true'
+                          content: []
+                      - text: "\n  "
+                  - text: |2+
+
+                  - element:
+                      namespace: http://www.xproc.org/ns/xvrl
+                      name: digest
+                      attributes:
+                      - - null
+                        - valid
+                        - 'true'
+                      content: []
+        application/xml:
+          schema:
+            $ref: '#/components/schemas/EvidenceXML'
+          examples:
+            passingReport:
+              value: <report xmlns="http://www.xproc.org/ns/xvrl" xmlns:odar="urn:example:odar:xvrl-pilot:0.1"
+                odar:profileVersion="0.10.0"><metadata><document href="example.xml" xml:id="input"/></metadata><digest
+                valid="true"/></report>
+            demoEvidence:
+              summary: Preloaded evidence for doc-001
+              value: |-
+                <?xml version="1.0" encoding="UTF-8"?><reports cvr:conformant="true" cvr:status="COMPLETED" odar:profileVersion="0.10.0" xmlns="http://www.xproc.org/ns/xvrl" xmlns:cvr="urn:conformatron:cvr:draft" xmlns:odar="urn:example:odar:xvrl-pilot:0.1">
+                  <metadata>
+                    <timestamp>2026-09-06T00:00:00+02:00</timestamp>
+                    <validator name="KoSIT XML Validator (canonical pipeline)" version="2.0.0-SNAPSHOT"/>
+                    <document href="simple.xml"/>
+                  </metadata>
+                  <report>
+                    <metadata>
+                      <creator name="parse-document"/>
+                      <timestamp>2026-09-06T00:00:00+02:00</timestamp>
+                    </metadata>
+                    <digest valid="true"/>
+                  </report>
+                  <report>
+                    <metadata>
+                      <creator name="prepare-rules"/>
+                      <timestamp>2026-09-06T00:00:00+02:00</timestamp>
+                      <validator name="schxslt"/>
+                      <supplemental role="odar-additional-validator"><odar:additionalValidator name="Saxon" version="12.10"/></supplemental>
+                    </metadata>
+                    <detection cvr:artifact-id="simple.sch">
+                      <context>
+                        <location href="simple.sch"/>
+                      </context>
+                      <message>Compiled (Schematron via schxslt)</message>
+                    </detection>
+                    <digest valid="true"/>
+                  </report>
+                  <report>
+                    <metadata>
+                      <creator name="apply-rules"/>
+                      <timestamp>2026-09-06T00:00:00+02:00</timestamp>
+                      <schema cvr:phase="#ALL" href="simple.sch" schematypens="http://purl.oclc.org/dsdl/schematron"/>
+                    </metadata>
+                    <detection code="content-1" severity="info">
+                      <context>
+                        <location xpath="/*:simple[1]"/>
+                      </context>
+                      <message>Downgraded finding</message>
+                    </detection>
+                    <digest valid="true"/>
+                  </report>
+                  <report>
+                    <metadata>
+                      <creator name="compute-conformance"/>
+                      <timestamp>2026-09-06T00:00:00+02:00</timestamp>
+                    </metadata>
+                    <detection cvr:conformance="CONFORMANT" cvr:target-id="Simple">
+                      <message>Target 'Simple' conformant</message>
+                    </detection>
+                    <digest valid="true"/>
+                  </report>
+                  <report>
+                    <metadata>
+                      <creator name="decision-recommendation"/>
+                      <timestamp>2026-09-06T00:00:00+02:00</timestamp>
+                    </metadata>
+                    <detection cvr:decision="ACCEPT">
+                      <message>All 1 conformance target(s) conformant: Simple</message>
+                    </detection>
+                    <digest valid="true"/>
+                  </report>
+                <digest valid="true"/></reports>
+    InvalidBatch:
+      description: Invalid submission, duplicate document identifier or unsupported ODAR evidence.
+      headers:
+        Cache-Control:
+          $ref: '#/components/headers/CacheControl'
+        Vary:
+          $ref: '#/components/headers/VaryAccept'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: Invalid batch or ODAR evidence
+    NotFound:
+      description: The batch or document is unknown.
+      headers:
+        Cache-Control:
+          $ref: '#/components/headers/CacheControl'
+        Vary:
+          $ref: '#/components/headers/VaryAccept'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: Unknown batch or endpoint
+    NotAcceptable:
+      description: The client accepts neither supported response representation.
+      headers:
+        Cache-Control:
+          $ref: '#/components/headers/CacheControl'
+        Vary:
+          $ref: '#/components/headers/VaryAccept'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: Choose application/xml or application/json
+    LengthRequired:
+      description: A positive Content-Length is required.
+      headers:
+        Cache-Control:
+          $ref: '#/components/headers/CacheControl'
+        Vary:
+          $ref: '#/components/headers/VaryAccept'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: Supply a positive Content-Length
+    SubmissionTooLarge:
+      description: The request exceeds 4 MiB.
+      headers:
+        Cache-Control:
+          $ref: '#/components/headers/CacheControl'
+        Vary:
+          $ref: '#/components/headers/VaryAccept'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: Submission is too large
+    UnsupportedSubmission:
+      description: The request must use application/json.
+      headers:
+        Cache-Control:
+          $ref: '#/components/headers/CacheControl'
+        Vary:
+          $ref: '#/components/headers/VaryAccept'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: Submit application/json
+    BatchStorageFull:
+      description: The in-memory limit of 32 batches has been reached.
+      headers:
+        Cache-Control:
+          $ref: '#/components/headers/CacheControl'
+        Vary:
+          $ref: '#/components/headers/VaryAccept'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: Prototype batch storage is full
+  schemas:
+    BatchSubmission:
+      type: object
+      required:
+      - items
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          minItems: 1
+          maxItems: 32
+          items:
+            $ref: '#/components/schemas/BatchItem'
+          description: Document identifiers must be unique in the batch.
+    BatchItem:
+      type: object
+      required:
+      - documentId
+      - scopeRef
+      - scopeConfirmed
+      - report
+      additionalProperties: false
+      properties:
+        documentId:
+          type: string
+          pattern: ^[A-Za-z_][A-Za-z0-9_.-]*$
+        scopeRef:
+          type: string
+          minLength: 1
+          pattern: \S
+        scopeConfirmed:
+          type: boolean
+          description: Trusted receiving-side assertion that the evidence addresses the required scope.
+            An unconfirmed scope is routed to manual review.
+        report:
+          $ref: '#/components/schemas/ODARTree'
+    ODARTree:
+      type: object
+      required:
+      - binding
+      - root
+      additionalProperties: false
+      properties:
+        binding:
+          const: odar-xvrl-tree/0.1
+        root:
+          $ref: '#/components/schemas/TreeElement'
+    TreeElement:
+      type: object
+      required:
+      - namespace
+      - name
+      - attributes
+      - content
+      additionalProperties: false
+      properties:
+        namespace:
+          type:
+          - string
+          - 'null'
+        name:
+          type: string
+          minLength: 1
+        attributes:
+          type: array
+          items:
+            type: array
+            prefixItems:
+            - type:
+              - string
+              - 'null'
+            - type: string
+            - type: string
+            minItems: 3
+            maxItems: 3
+        content:
+          type: array
+          items:
+            oneOf:
+            - type: object
+              required:
+              - element
+              additionalProperties: false
+              properties:
+                element:
+                  $ref: '#/components/schemas/TreeElement'
+            - type: object
+              required:
+              - text
+              additionalProperties: false
+              properties:
+                text:
+                  type: string
+            - type: object
+              required:
+              - comment
+              additionalProperties: false
+              properties:
+                comment:
+                  type: string
+            - type: object
+              required:
+              - instruction
+              additionalProperties: false
+              properties:
+                instruction:
+                  type: array
+                  items:
+                    type: string
+                  minItems: 2
+                  maxItems: 2
+    BatchXML:
+      type: string
+      description: XVRL reports document with ODAR decisionBatch and intakeDecision elements. Each child
+        report has one document ID and one decision. Validate the XVRL grammar and resolve documentRef
+        and reportRef against the decision profile.
+    EvidenceXML:
+      type: string
+      description: Namespace-qualified ODAR evidence document with an XVRL report or reports root and
+        ODAR profile version. XML is carried directly as the response body.
+    Error:
+      type: object
+      required:
+      - error
+      additionalProperties: false
+      properties:
+        error:
+          type: string
+          minLength: 1

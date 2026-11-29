@@ -1,0 +1,28 @@
+{
+  "contract": "urn:valitool.org:validationreport:2p17",
+  "mappingVersion": "1",
+  "documentSha256": "703b43a38c2f391081a403e2313030d3b72085bcf7d76b0e3a73350f4b475806",
+  "header": {
+    "documentNumber": "ODAR-DEMO-001",
+    "documentDateTime": "2026-08-17",
+    "documentSeller": "ODAR Demo Seller",
+    "documentSellerCountry": "DE",
+    "checkMode": "XML_ONLY",
+    "languageCode": "de",
+    "disclaimer": "ODAR projection of a KoSIT result for one mapped XRechnung rule. No valitool validation was run to generate this report.",
+    "exitCode": "17"
+  },
+  "embedding": {
+    "guidelineFromXML": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+    "versionFromXML": "XRechnung 3.0.2 UBL Invoice",
+    "versionCode": "DE-X-3p0p0-UI",
+    "documentTypeFromXML": "INVOICE",
+    "variantFromXML": "XRECHNUNG"
+  },
+  "rule": {
+    "id": "BR-DE-15",
+    "errorCategory": "4000",
+    "errorNumber": "4002",
+    "errorProfile": "0"
+  }
+}

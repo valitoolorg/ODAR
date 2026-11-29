@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<validationReport xmlns="urn:valitool.org:validationreport:2p17">
+  <fileName>synthetic-invoice.pdf</fileName>
+  <originalFileHash>1111111111111111111111111111111111111111111111111111111111111111</originalFileHash>
+  <xmlHash>2222222222222222222222222222222222222222222222222222222222222222</xmlHash>
+  <documentNumber>ODAR-DEMO-1</documentNumber>
+  <documentDateTime>2025-11-19</documentDateTime>
+  <documentSeller>Synthetic Supplier</documentSeller>
+  <documentSellerCountry>DE</documentSellerCountry>
+  <documentInfo>
+    <sellerID schemeID="DEMO">supplier-1</sellerID>
+    <sellerVATID>VAT-DEMO-1</sellerVATID>
+    <sellerVATID>VAT-DEMO-2</sellerVATID>
+    <sellerTaxID>TAX-DEMO-1</sellerTaxID>
+    <sellerElectronicAddress schemeID="EM">supplier@example.invalid</sellerElectronicAddress>
+  </documentInfo>
+  <checkDateTime>2026-11-26T12:00:00+01:00</checkDateTime>
+  <checkMode>HYBRID_DOCUMENT</checkMode>
+  <languageCode>en</languageCode>
+  <checkerVersionPDF>pilot-source</checkerVersionPDF>
+  <checkerVersionXML>pilot-source</checkerVersionXML>
+  <disclaimer>Synthetic report for interoperability exercises.</disclaimer>
+  <isValid>false</isValid>
+  <exitCode>28</exitCode>
+  <assessmentCode>REJECT</assessmentCode>
+  <validationDetailsPDF>
+    <isValid>false</isValid>
+    <foundFlavour>PDFA_3_B</foundFlavour>
+    <details>
+      <errorCounter>1</errorCounter>
+      <errorType>2</errorType>
+      <errorCategory>1000</errorCategory>
+      <errorDescription>A carrier font was not embedded.</errorDescription>
+      <errorNumber>1002</errorNumber>
+      <errorCode>DEMO-PDF</errorCode>
+      <ruleCategory>ADDITIONAL_REGULATION</ruleCategory>
+      <vatAssessmentCode>NO_VAT_ERROR_FOUND</vatAssessmentCode>
+      <acceptanceImpact>INFORMATION</acceptanceImpact>
+      <testID>DEMO-PDF-TEST</testID>
+      <originalErrormessage>Font program missing.</originalErrormessage>
+      <originalTestmessage>Font embedding check failed.</originalTestmessage>
+    </details>
+  </validationDetailsPDF>
+  <validationDetailsEmbedding>
+    <isValidFileEmbedding>false</isValidFileEmbedding>
+    <isValidFilename>true</isValidFilename>
+    <isValidXMP>false</isValidXMP>
+    <canExtractXML>true</canExtractXML>
+    <guidelineFromXML>urn:factur-x.eu:1p0:extended</guidelineFromXML>
+    <versionFromXML>1.0</versionFromXML>
+    <versionCode>FX-1p09p2-E</versionCode>
+    <documentTypeFromXML>INVOICE</documentTypeFromXML>
+    <variantFromXML>EXTENDED</variantFromXML>
+    <details>
+      <errorType>2</errorType>
+      <errorCategory>2000</errorCategory>
+      <errorDescription>The carrier metadata and payload profile identifiers differ.</errorDescription>
+      <errorNumber>2008</errorNumber>
+      <errorCode>DEMO-RELATION</errorCode>
+    </details>
+  </validationDetailsEmbedding>
+  <validationDetailsXML>
+    <isValidXML>true</isValidXML>
+    <hasWarnings>true</hasWarnings>
+    <isValidSchema>undefined</isValidSchema>
+    <isValidProfile profile="1">true</isValidProfile>
+    <isValidBusinessRules>false</isValidBusinessRules>
+    <details>
+      <errorType>1</errorType>
+      <errorCategory>3000</errorCategory>
+      <errorDescription>The synthetic amount differs from the calculated amount.</errorDescription>
+      <errorNumber>3004</errorNumber>
+      <errorCode>DEMO-AMOUNT</errorCode>
+      <ruleCategory>CIUS_EXTENSION_BUSINESS_RULE</ruleCategory>
+      <vatAssessmentCode>NO_VAT_ERROR_FOUND</vatAssessmentCode>
+      <acceptanceImpact>REJECT</acceptanceImpact>
+      <calculationData version="1" method="demo-subtraction" origin="synthetic">
+        <currency>EUR</currency>
+        <calculated>1.20</calculated>
+        <stated>1.25</stated>
+        <difference>0.05</difference>
+        <tolerance>0.02</tolerance>
+        <toleranceSource>demo-rule</toleranceSource>
+        <fact role="difference" operation="subtract">
+          <amount>0.05</amount>
+          <operand><number>1.25</number></operand>
+          <operand><number>1.20</number></operand>
+        </fact>
+      </calculationData>
+      <errorProfile>0</errorProfile>
+      <lineNumber>12</lineNumber>
+      <value>1.25</value>
+      <nodeName>demo:Amount</nodeName>
+      <xPath>/demo:Document/demo:Amount</xPath>
+      <columnNumber>24</columnNumber>
+      <relatedBTList>
+        <relatedBT ID="BT-112" foundValue="1.25">Invoice total amount</relatedBT>
+      </relatedBTList>
+    </details>
+  </validationDetailsXML>
+</validationReport>

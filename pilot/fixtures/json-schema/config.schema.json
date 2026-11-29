@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "allOf": [
+    {
+      "title": "Listener configuration",
+      "required": ["listeners/edge", "deploymentName"],
+      "properties": {
+        "listeners/edge": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": { "tls~mode": { "enum": ["strict", "off"] } }
+          }
+        }
+      }
+    },
+    {
+      "title": "Connection limits",
+      "required": ["limits"],
+      "properties": {
+        "limits": {
+          "type": "object",
+          "properties": { "maxConnections": { "type": "integer", "minimum": 1 } }
+        }
+      }
+    }
+  ]
+}

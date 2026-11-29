@@ -1,9 +1,7 @@
 # Contributing to ODAR
 
-Use [GitHub Issues](https://github.com/valitoolorg/ODAR/issues) for public proposals, questions, and bug reports. Explain the use case, the source format and version, and the data a consumer needs to retain. A small synthetic example is particularly helpful. Changes to the shared model should explain their impact on both XML and JSON representations and on existing readers.
+Use [GitHub Issues](https://github.com/valitoolorg/ODAR/issues) to discuss a use case, source report or proposal. Describe which information a receiving system needs and supply a small synthetic example or a public upstream fixture with its provenance and license.
 
-GitHub is the public publication endpoint. If you submit a GitHub pull request, maintainers review it there and integrate the accepted change upstream so both copies share the same commit history.
+Fork the repository and open a pull request against `main`. Mapping changes should identify the source contract version and describe which information survives import and export. Model changes should explain their effect on both XML and JSON, including older readers. Run the relevant checks in the [pilot guide](pilot/README.md).
 
-Publish the reviewed upstream `main` branch and matching release tags explicitly to GitHub. Before publication, inspect the outgoing commits and their contents. Public material may describe valitool report structures, including 2p17. Use synthetic fixture values and public references. Keep internal hostnames, customer material, confidential implementation details, credentials and internal issue discussions outside this repository. Where examples rely on third-party data or schemas, record their origin and terms before including them.
-
-Contributions are submitted under the terms of [Apache License 2.0](LICENSE).
+Use demo data and public references. Add attribution to [NOTICE](NOTICE) when reusing third-party material that needs it. Contributions are submitted under [Apache License 2.0](LICENSE).

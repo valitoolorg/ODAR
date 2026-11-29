@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<reports xmlns="http://www.xproc.org/ns/xvrl" xmlns:cvr="urn:conformatron:cvr:draft" cvr:conformant="false" cvr:status="CANCELLED">
+    <metadata>
+        <timestamp>2026-11-28T22:43:35+01:00</timestamp>
+        <validator name="KoSIT Validator" version="2.0.0-tp3-SNAPSHOT"/>
+        <document href="odar-buyer-reference.xml"/>
+    </metadata>
+    <report>
+        <metadata>
+            <timestamp>2026-11-28T22:43:35+01:00</timestamp>
+            <creator name="parse-document"/>
+        </metadata>
+        <detection>
+            <message xml:id="parse-document-content" cvr:mime-type="application/xml" cvr:encoding="dom">
+                <Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</cbc:CustomizationID>
+  <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
+  <cbc:ID>ODAR-DEMO-001</cbc:ID>
+  <cbc:IssueDate>2026-08-17</cbc:IssueDate>
+  <cbc:DueDate>2026-09-17</cbc:DueDate>
+  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+  <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+  <cac:AccountingSupplierParty>
+    <cac:Party>
+      <cbc:EndpointID schemeID="EM">seller@example.invalid</cbc:EndpointID>
+      <cac:PostalAddress>
+        <cbc:StreetName>Example Street 1</cbc:StreetName>
+        <cbc:CityName>Example City</cbc:CityName>
+        <cbc:PostalZone>00000</cbc:PostalZone>
+        <cac:Country>
+                                    <cbc:IdentificationCode>DE</cbc:IdentificationCode>
+                                </cac:Country>
+      </cac:PostalAddress>
+      <cac:PartyTaxScheme>
+        <cbc:CompanyID>DE000000000</cbc:CompanyID>
+        <cac:TaxScheme>
+                                    <cbc:ID>VAT</cbc:ID>
+                                </cac:TaxScheme>
+      </cac:PartyTaxScheme>
+      <cac:PartyLegalEntity>
+                                <cbc:RegistrationName>ODAR Demo Seller</cbc:RegistrationName>
+                            </cac:PartyLegalEntity>
+      <cac:Contact>
+        <cbc:Name>Demo Contact</cbc:Name>
+        <cbc:Telephone>+49000000000</cbc:Telephone>
+        <cbc:ElectronicMail>seller@example.invalid</cbc:ElectronicMail>
+      </cac:Contact>
+    </cac:Party>
+  </cac:AccountingSupplierParty>
+  <cac:AccountingCustomerParty>
+    <cac:Party>
+      <cbc:EndpointID schemeID="EM">buyer@example.invalid</cbc:EndpointID>
+      <cac:PostalAddress>
+        <cbc:StreetName>Example Street 2</cbc:StreetName>
+        <cbc:CityName>Example City</cbc:CityName>
+        <cbc:PostalZone>00000</cbc:PostalZone>
+        <cac:Country>
+                                    <cbc:IdentificationCode>DE</cbc:IdentificationCode>
+                                </cac:Country>
+      </cac:PostalAddress>
+      <cac:PartyLegalEntity>
+                                <cbc:RegistrationName>ODAR Demo Buyer</cbc:RegistrationName>
+                            </cac:PartyLegalEntity>
+    </cac:Party>
+  </cac:AccountingCustomerParty>
+  <cac:PaymentMeans>
+                        <cbc:PaymentMeansCode>ZZZ</cbc:PaymentMeansCode>
+                    </cac:PaymentMeans>
+  <cac:TaxTotal>
+    <cbc:TaxAmount currencyID="EUR">1.90</cbc:TaxAmount>
+    <cac:TaxSubtotal>
+      <cbc:TaxableAmount currencyID="EUR">10.00</cbc:TaxableAmount>
+      <cbc:TaxAmount currencyID="EUR">1.90</cbc:TaxAmount>
+      <cac:TaxCategory>
+        <cbc:ID>S</cbc:ID>
+                                <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme>
+                                    <cbc:ID>VAT</cbc:ID>
+                                </cac:TaxScheme>
+      </cac:TaxCategory>
+    </cac:TaxSubtotal>
+  </cac:TaxTotal>
+  <cac:LegalMonetaryTotal>
+    <cbc:LineExtensionAmount currencyID="EUR">10.00</cbc:LineExtensionAmount>
+    <cbc:TaxExclusiveAmount currencyID="EUR">10.00</cbc:TaxExclusiveAmount>
+    <cbc:TaxInclusiveAmount currencyID="EUR">11.90</cbc:TaxInclusiveAmount>
+    <cbc:PayableAmount currencyID="EUR">11.90</cbc:PayableAmount>
+  </cac:LegalMonetaryTotal>
+  <cac:InvoiceLine>
+    <cbc:ID>1</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">1</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">10.00</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>ODAR Demo Item</cbc:Name>
+      <cac:ClassifiedTaxCategory>
+        <cbc:ID>S</cbc:ID>
+                                <cbc:Percent>19</cbc:Percent>
+        <cac:TaxScheme>
+                                    <cbc:ID>VAT</cbc:ID>
+                                </cac:TaxScheme>
+      </cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price>
+                            <cbc:PriceAmount currencyID="EUR">10.00</cbc:PriceAmount>
+                        </cac:Price>
+  </cac:InvoiceLine>
+</Invoice>
+            </message>
+            <context>
+                <cvr:hash cvr:algorithm="SHA-512">dc1caefe6eb2aa77e91847a4e48cd46cd0b96e3e74992cf9ba191732b14221cee1e6751935ad1c58b975a307e89486f80472033284f0b4111fc8f772adbe34f9</cvr:hash>
+            </context>
+        </detection>
+        <digest valid="true"/>
+    </report>
+    <report>
+        <metadata>
+            <timestamp>2026-11-28T22:43:35+01:00</timestamp>
+            <creator name="detect-scenarios"/>
+        </metadata>
+        <detection cvr:scenario-id="XRechnung-UBL-validation.sch, engine-error.xsl, after-error.xsl">
+            <message>Scenario 'XRechnung-UBL-validation.sch, engine-error.xsl, after-error.xsl' applies unconditionally</message>
+            <context>
+                <location xpath="/*:scenarios/*:scenario[*:name='XRechnung-UBL-validation.sch, engine-error.xsl, after-error.xsl']"/>
+            </context>
+        </detection>
+        <digest valid="true"/>
+    </report>
+    <report>
+        <metadata>
+            <timestamp>2026-11-28T22:43:35+01:00</timestamp>
+            <creator name="select-scenario"/>
+        </metadata>
+        <detection cvr:scenario-id="XRechnung-UBL-validation.sch, engine-error.xsl, after-error.xsl">
+            <message>Scenario 'XRechnung-UBL-validation.sch, engine-error.xsl, after-error.xsl' applies unconditionally and is selected</message>
+            <message xml:id="select-scenario-content" cvr:mime-type="application/xml" cvr:encoding="dom">
+                <scenario xmlns="http://www.xoev.de/de/validator/framework/2/scenarios">
+                    <name>XRechnung-UBL-validation.sch, engine-error.xsl, after-error.xsl</name>
+                    <description>
+                        <p>Ad hoc validation against XRechnung-UBL-validation.sch, engine-error.xsl, after-error.xsl</p>
+                    </description>
+                    <validateWithSchematron>
+                        <resource>
+                            <name>XRechnung-UBL-validation.sch</name>
+                            <location>schematron/ubl/XRechnung-UBL-validation.sch</location>
+                        </resource>
+                    </validateWithSchematron>
+                    <validateWithSchematron>
+                        <resource>
+                            <name>engine-error.xsl</name>
+                            <location>engine-error.xsl</location>
+                        </resource>
+                    </validateWithSchematron>
+                    <validateWithSchematron>
+                        <resource>
+                            <name>after-error.xsl</name>
+                            <location>after-error.xsl</location>
+                        </resource>
+                    </validateWithSchematron>
+                </scenario>
+            </message>
+            <context>
+                <location xpath="/*:scenarios/*:scenario[*:name='XRechnung-UBL-validation.sch, engine-error.xsl, after-error.xsl']"/>
+            </context>
+        </detection>
+        <digest valid="true"/>
+    </report>
+    <report>
+        <metadata>
+            <timestamp>2026-11-28T22:43:35+01:00</timestamp>
+            <creator name="retrieve-artifacts"/>
+        </metadata>
+        <detection cvr:artifact-id="schematron/ubl/XRechnung-UBL-validation.sch">
+            <message>Artifact retrieved</message>
+            <context>
+                <location href="schematron/ubl/XRechnung-UBL-validation.sch" cvr:artifact-type="schematron-schxslt2-xslt3"/>
+                <cvr:hash cvr:algorithm="SHA-512">dd8e2ae708ac91db868b7e63201fd2e3e8b037eec1fc6053f9e0995d5c47a9fc07e2743fb3b40e37cabc7f1879461cc6d24791b7b3a4b2bf2bb7df6901fded63</cvr:hash>
+            </context>
+        </detection>
+        <detection cvr:artifact-id="engine-error.xsl">
+            <message>Artifact retrieved</message>
+            <context>
+                <location href="engine-error.xsl" cvr:artifact-type="schematron-xslt2"/>
+                <cvr:hash cvr:algorithm="SHA-512">e568b05330d5d2e704ba5c6a7bc54373d37b239fa85ea4854c73a0305bf157b69c74b37f5e974c68ee55bc196f606f398407273862b7d94a9c90f9332aa72b88</cvr:hash>
+            </context>
+        </detection>
+        <detection cvr:artifact-id="after-error.xsl">
+            <message>Artifact retrieved</message>
+            <context>
+                <location href="after-error.xsl" cvr:artifact-type="schematron-xslt2"/>
+                <cvr:hash cvr:algorithm="SHA-512">95e319bb4493399428025847eb11b914297b7c2cc3cf90140d938b5e5077987fbf057fd9f52a2665754acfb19b95e639c0a8e43e2e56b6640f1093086dadebec</cvr:hash>
+            </context>
+        </detection>
+        <digest valid="true"/>
+    </report>
+    <report>
+        <metadata>
+            <timestamp>2026-11-28T22:43:35+01:00</timestamp>
+            <validator name="schxslt"/>
+            <validator name="Saxon" version="12.10"/>
+            <creator name="prepare-rules"/>
+        </metadata>
+        <detection cvr:artifact-id="schematron/ubl/XRechnung-UBL-validation.sch">
+            <message>Compiled (Schematron via schxslt)</message>
+            <context>
+                <location href="schematron/ubl/XRechnung-UBL-validation.sch"/>
+            </context>
+        </detection>
+        <digest valid="true"/>
+    </report>
+    <report>
+        <metadata>
+            <timestamp>2026-11-28T22:43:35+01:00</timestamp>
+            <creator name="apply-rules"/>
+            <schema href="schematron/ubl/XRechnung-UBL-validation.sch" schematypens="http://purl.oclc.org/dsdl/schematron" cvr:phase="#ALL"/>
+        </metadata>
+        <detection severity="error" code="BR-DE-15">
+            <message>[BR-DE-15] Das Element "Buyer reference" (BT-10) muss übermittelt werden.</message>
+            <context>
+                <location xpath="/Q{urn:oasis:names:specification:ubl:schema:xsd:Invoice-2}Invoice[1]"/>
+            </context>
+        </detection>
+        <detection severity="info" code="BR-DE-TMP-32">
+            <message>[BR-DE-TMP-32] Eine Rechnung sollte zur Angabe des Liefer-/Leistungsdatums entweder BT-72 "Actual delivery date", BG-14 "Invoicing period" oder in jeder Rechnungsposition BG-26 "Invoice line period" enthalten.</message>
+            <context>
+                <location xpath="/Q{urn:oasis:names:specification:ubl:schema:xsd:Invoice-2}Invoice[1]"/>
+            </context>
+        </detection>
+        <digest valid="false" error-count="1" error-codes="BR-DE-15" worst="error"/>
+    </report>
+    <report>
+        <metadata>
+            <timestamp>2026-11-28T22:43:35+01:00</timestamp>
+            <creator name="apply-rules"/>
+            <schema href="engine-error.xsl" schematypens="http://purl.oclc.org/dsdl/schematron" cvr:phase="#ALL"/>
+        </metadata>
+        <detection severity="error" code="rule-engine-error">
+            <message>Rule set 'engine-error.xsl' could not be applied: Processing terminated by xsl:message at line 3 in engine-error.xsl</message>
+        </detection>
+        <digest valid="false" error-count="1" error-codes="rule-engine-error"/>
+    </report>
+    <report>
+        <metadata>
+            <timestamp>2026-11-28T22:43:35+01:00</timestamp>
+            <creator name="apply-rules"/>
+            <schema href="after-error.xsl" schematypens="http://purl.oclc.org/dsdl/schematron" cvr:phase="#ALL"/>
+        </metadata>
+        <detection>
+            <message>Rule set 'after-error.xsl' skipped (reason: previous-execution-failed)</message>
+        </detection>
+        <digest valid="true"/>
+    </report>
+    <report>
+        <metadata>
+            <timestamp>2026-11-28T22:43:35+01:00</timestamp>
+            <creator name="decision-recommendation"/>
+        </metadata>
+        <detection severity="error" code="decision-reject" cvr:decision="REJECT">
+            <message>Run cancelled at apply-rules: BR-DE-15, rule-engine-error</message>
+        </detection>
+        <digest valid="false" error-count="1" error-codes="decision-reject"/>
+    </report>
+</reports>

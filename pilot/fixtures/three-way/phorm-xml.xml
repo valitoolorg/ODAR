@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<validationResults>
+  <result>
+    <success>FALSE</success>
+    <validity>invalid</validity>
+    <artifactType>schematron-xslt2</artifactType>
+    <artifactPathType>classpath</artifactPathType>
+    <artifactPath>/external/schematron/3.0.2/XRechnung-UBL-validation.xslt</artifactPath>
+    <item>
+      <errorLevel>ERROR</errorLevel>
+      <errorID>BR-DE-15</errorID>
+      <errorFieldName>/:Invoice[1]</errorFieldName>
+      <test>cbc:BuyerReference[boolean(normalize-space(.))]</test>
+      <errorText>[BR-DE-15] Das Element "Buyer reference" (BT-10) muss übermittelt werden.</errorText>
+    </item>
+    <item>
+      <errorLevel>SUCCESS</errorLevel>
+      <errorID>BR-DE-TMP-32</errorID>
+      <errorFieldName>/:Invoice[1]</errorFieldName>
+      <test>cac:Delivery/cbc:ActualDeliveryDate or cac:InvoicePeriod or (every $line in (cac:InvoiceLine | cac:CreditNoteLine) satisfies $line/cac:InvoicePeriod)</test>
+      <errorText>[BR-DE-TMP-32] Eine Rechnung sollte zur Angabe des Liefer-/Leistungsdatums entweder BT-72 "Actual delivery date", BG-14 "Invoicing period" oder in jeder Rechnungsposition BG-26 "Invoice line period" enthalten.</errorText>
+    </item>
+    <durationMS>447</durationMS>
+  </result>
+</validationResults>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<validation filename="archival-sample.pdf" datetime="2026-11-27 12:12:48">
+  <pdf>ValidationResult [flavour=1b, totalAssertions=119, assertions=[TestAssertion [ruleId=RuleId [specification=ISO 19005-1:2005, clause=6.1.3, testNumber=1], status=failed, message=The file trailer dictionary shall contain the ID keyword. The file trailer referred to is either the last trailer dictionary in a PDF file, as described in PDF Reference 3.4.4 and 3.4.5, or the first page trailer in a linearized PDF file, as described in PDF Reference F.2, location=Location [level=CosDocument, context=root], locationContext=null, errorMessage=Missing ID in the document trailer], TestAssertion [ruleId=RuleId [specification=ISO 19005-1:2005, clause=6.7.2, testNumber=1], status=failed, message=The document catalog dictionary of a conforming file shall contain the Metadata key. The metadata stream dictionary shall contain entry Type with value /Metadata and entry Subtype with value /XML, location=Location [level=CosDocument, context=root/document[0]], locationContext=null, errorMessage=The document catalog dictionary doesn't contain metadata key or metadata stream dictionary does not contain either entry Type with value /Metadata or entry Subtype with value /XML], TestAssertion [ruleId=RuleId [specification=ISO 19005-1:2005, clause=6.3.4, testNumber=1], status=failed, message=The font programs for all fonts used within a conforming file shall be embedded within that file, as defined in PDF Reference 5.8, except when the fonts are used exclusively with text rendering mode 3, location=Location [level=CosDocument, context=root/document[0]/pages[0](3 0 obj PDPage)/contentStream[0](5 0 obj PDContentStream)/operators[3]/font[0](Helvetica)], locationContext=null, errorMessage=The font program is not embedded], TestAssertion [ruleId=RuleId [specification=ISO 19005-1:2005, clause=6.2.3.3, testNumber=3], status=failed, message=If an uncalibrated colour space is used in a file then that file shall contain a PDF/A-1 OutputIntent, as defined in 6.2.2, location=Location [level=CosDocument, context=root/document[0]/pages[0](3 0 obj PDPage)/contentStream[0](5 0 obj PDContentStream)/operators[3]/fillCS[0]], locationContext=null, errorMessage=DeviceGray colour space is used without output intent profile]], isCompliant=false]
+    <info>
+      <signature>unknown</signature>
+      <duration unit="ms">1110</duration>
+    </info>
+    <messages>
+      <error type="17">Invalid XMP Metadata not found</error>
+      <error type="23">Not a PDF/A-3</error>
+    </messages>
+    <summary status="invalid"/>
+  </pdf>
+  <messages>
+    <exception type="17">XML could not be extracted</exception>
+  </messages>
+  <summary status="invalid"/>
+</validation>

@@ -1,0 +1,6 @@
+{
+  "listeners/edge": [
+    { "tls~mode": "legacy" }
+  ],
+  "limits": { "maxConnections": 0 }
+}

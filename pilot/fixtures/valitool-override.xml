@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<validationReport xmlns="urn:valitool.org:validationreport:2p17">
+  <fileName>synthetic-cii.xml</fileName>
+  <documentNumber>ODAR-OVERRIDE-DEMO</documentNumber>
+  <documentDateTime>2026-09-08</documentDateTime>
+  <documentSeller>Synthetic Supplier</documentSeller>
+  <documentSellerCountry>DE</documentSellerCountry>
+  <checkDateTime>2026-11-27T12:00:00+01:00</checkDateTime>
+  <checkMode>XML_ONLY</checkMode>
+  <profileOverride>DE-X-3p0p0-C</profileOverride>
+  <languageCode>en</languageCode>
+  <checkerVersionXML>pilot-source</checkerVersionXML>
+  <disclaimer>Synthetic report for interoperability exercises.</disclaimer>
+  <isValid>true</isValid>
+  <exitCode>0</exitCode>
+  <validationDetailsEmbedding>
+    <guidelineFromXML>urn:cen.eu:en16931:2017</guidelineFromXML>
+    <versionFromXML>2017</versionFromXML>
+    <versionCode>EN-2017-C</versionCode>
+    <documentTypeFromXML>INVOICE</documentTypeFromXML>
+    <variantFromXML>EN16931</variantFromXML>
+  </validationDetailsEmbedding>
+  <validationDetailsXML>
+    <isValidXML>true</isValidXML>
+    <isValidSchema>true</isValidSchema>
+  </validationDetailsXML>
+</validationReport>

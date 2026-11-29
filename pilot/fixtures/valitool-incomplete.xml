@@ -1,0 +1,358 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<vr:validationReport xmlns:vr="urn:valitool.org:validationreport:2p17">
+  <vr:fileName>odar-location-limit.pdf</vr:fileName>
+  <vr:originalFileHash>5786a2181af6987ff8127fa195847982e90b4bba3c91c1fb2b5818f39f018b31</vr:originalFileHash>
+  <vr:documentNumber/>
+  <vr:documentDateTime/>
+  <vr:documentSeller/>
+  <vr:documentSellerCountry/>
+  <vr:checkDateTime>2026-11-29T15:56:29.216+01:00</vr:checkDateTime>
+  <vr:checkMode>PDF_ONLY</vr:checkMode>
+  <vr:languageCode>en</vr:languageCode>
+  <vr:checkerVersionPDF>2026-11-29:3.26.10</vr:checkerVersionPDF>
+  <vr:checkerVersionXML>-</vr:checkerVersionXML>
+  <vr:disclaimer>The validation result and the associated recommendation for action do not constitute legal, tax or business advice, nor can they replace individual advice. We constantly strive for the highest level of care in the implementation of Valitool, however, valitool GmbH is not liable for the accuracy, timeliness and completeness of the information and results. The validation results and recommendations for action are not based on the specific circumstances of an individual or legal entity, so professional advice should always be sought in specific cases. valitool GmbH does not accept any responsibility for decisions made by the user of valitool® based on the validation results and recommendations.</vr:disclaimer>
+  <vr:isValid>false</vr:isValid>
+  <vr:exitCode>21</vr:exitCode>
+  <vr:validationDetailsPDF>
+    <vr:isValid>false</vr:isValid>
+    <vr:foundFlavour>PDFA_1_B</vr:foundFlavour>
+    <vr:details>
+      <vr:errorCounter>3</vr:errorCounter>
+      <vr:errorType>2</vr:errorType>
+      <vr:errorCategory>1000</vr:errorCategory>
+      <vr:errorDescription>The font program is not embedded. The font programs for all fonts used within a
+        conforming file shall be embedded within that file, as defined in PDF Reference 5.8, except when the fonts are
+        used exclusively with text rendering mode 3</vr:errorDescription>
+      <vr:errorNumber>1002</vr:errorNumber>
+      <vr:errorCode>ISO_19005_1#6.3.4#1</vr:errorCode>
+      <vr:testID>ISO_19005_1#6.3.4#1</vr:testID>
+      <vr:originalErrormessage>The font program is not embedded</vr:originalErrormessage>
+      <vr:originalTestmessage>The font programs for all fonts used within a conforming file shall be embedded within that file, as defined in PDF Reference 5.8, except when the fonts are used exclusively with text rendering mode 3</vr:originalTestmessage>
+      <vr:errorLocations pathFormat="VERAPDF_CONTEXT" failedChecks="120" complete="false">
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[0](4 0 obj PDPage)/contentStream[0](6 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[1](7 0 obj PDPage)/contentStream[0](9 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[2](10 0 obj PDPage)/contentStream[0](12 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[3](13 0 obj PDPage)/contentStream[0](15 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[4](16 0 obj PDPage)/contentStream[0](18 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[5](19 0 obj PDPage)/contentStream[0](21 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[6](22 0 obj PDPage)/contentStream[0](24 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[7](25 0 obj PDPage)/contentStream[0](27 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[8](28 0 obj PDPage)/contentStream[0](30 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[9](31 0 obj PDPage)/contentStream[0](33 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[10](34 0 obj PDPage)/contentStream[0](36 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[11](37 0 obj PDPage)/contentStream[0](39 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[12](40 0 obj PDPage)/contentStream[0](42 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[13](43 0 obj PDPage)/contentStream[0](45 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[14](46 0 obj PDPage)/contentStream[0](48 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[15](49 0 obj PDPage)/contentStream[0](51 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[16](52 0 obj PDPage)/contentStream[0](54 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[17](55 0 obj PDPage)/contentStream[0](57 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[18](58 0 obj PDPage)/contentStream[0](60 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[19](61 0 obj PDPage)/contentStream[0](63 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[20](64 0 obj PDPage)/contentStream[0](66 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[21](67 0 obj PDPage)/contentStream[0](69 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[22](70 0 obj PDPage)/contentStream[0](72 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[23](73 0 obj PDPage)/contentStream[0](75 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[24](76 0 obj PDPage)/contentStream[0](78 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[25](79 0 obj PDPage)/contentStream[0](81 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[26](82 0 obj PDPage)/contentStream[0](84 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[27](85 0 obj PDPage)/contentStream[0](87 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[28](88 0 obj PDPage)/contentStream[0](90 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[29](91 0 obj PDPage)/contentStream[0](93 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[30](94 0 obj PDPage)/contentStream[0](96 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[31](97 0 obj PDPage)/contentStream[0](99 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[32](100 0 obj PDPage)/contentStream[0](102 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[33](103 0 obj PDPage)/contentStream[0](105 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[34](106 0 obj PDPage)/contentStream[0](108 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[35](109 0 obj PDPage)/contentStream[0](111 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[36](112 0 obj PDPage)/contentStream[0](114 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[37](115 0 obj PDPage)/contentStream[0](117 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[38](118 0 obj PDPage)/contentStream[0](120 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[39](121 0 obj PDPage)/contentStream[0](123 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[40](124 0 obj PDPage)/contentStream[0](126 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[41](127 0 obj PDPage)/contentStream[0](129 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[42](130 0 obj PDPage)/contentStream[0](132 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[43](133 0 obj PDPage)/contentStream[0](135 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[44](136 0 obj PDPage)/contentStream[0](138 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[45](139 0 obj PDPage)/contentStream[0](141 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[46](142 0 obj PDPage)/contentStream[0](144 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[47](145 0 obj PDPage)/contentStream[0](147 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[48](148 0 obj PDPage)/contentStream[0](150 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[49](151 0 obj PDPage)/contentStream[0](153 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[50](154 0 obj PDPage)/contentStream[0](156 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[51](157 0 obj PDPage)/contentStream[0](159 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[52](160 0 obj PDPage)/contentStream[0](162 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[53](163 0 obj PDPage)/contentStream[0](165 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[54](166 0 obj PDPage)/contentStream[0](168 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[55](169 0 obj PDPage)/contentStream[0](171 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[56](172 0 obj PDPage)/contentStream[0](174 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[57](175 0 obj PDPage)/contentStream[0](177 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[58](178 0 obj PDPage)/contentStream[0](180 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[59](181 0 obj PDPage)/contentStream[0](183 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[60](184 0 obj PDPage)/contentStream[0](186 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[61](187 0 obj PDPage)/contentStream[0](189 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[62](190 0 obj PDPage)/contentStream[0](192 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[63](193 0 obj PDPage)/contentStream[0](195 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[64](196 0 obj PDPage)/contentStream[0](198 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[65](199 0 obj PDPage)/contentStream[0](201 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[66](202 0 obj PDPage)/contentStream[0](204 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[67](205 0 obj PDPage)/contentStream[0](207 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[68](208 0 obj PDPage)/contentStream[0](210 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[69](211 0 obj PDPage)/contentStream[0](213 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[70](214 0 obj PDPage)/contentStream[0](216 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[71](217 0 obj PDPage)/contentStream[0](219 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[72](220 0 obj PDPage)/contentStream[0](222 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[73](223 0 obj PDPage)/contentStream[0](225 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[74](226 0 obj PDPage)/contentStream[0](228 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[75](229 0 obj PDPage)/contentStream[0](231 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[76](232 0 obj PDPage)/contentStream[0](234 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[77](235 0 obj PDPage)/contentStream[0](237 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[78](238 0 obj PDPage)/contentStream[0](240 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[79](241 0 obj PDPage)/contentStream[0](243 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[80](244 0 obj PDPage)/contentStream[0](246 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[81](247 0 obj PDPage)/contentStream[0](249 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[82](250 0 obj PDPage)/contentStream[0](252 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[83](253 0 obj PDPage)/contentStream[0](255 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[84](256 0 obj PDPage)/contentStream[0](258 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[85](259 0 obj PDPage)/contentStream[0](261 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[86](262 0 obj PDPage)/contentStream[0](264 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[87](265 0 obj PDPage)/contentStream[0](267 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[88](268 0 obj PDPage)/contentStream[0](270 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[89](271 0 obj PDPage)/contentStream[0](273 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[90](274 0 obj PDPage)/contentStream[0](276 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[91](277 0 obj PDPage)/contentStream[0](279 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[92](280 0 obj PDPage)/contentStream[0](282 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[93](283 0 obj PDPage)/contentStream[0](285 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[94](286 0 obj PDPage)/contentStream[0](288 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[95](289 0 obj PDPage)/contentStream[0](291 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[96](292 0 obj PDPage)/contentStream[0](294 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[97](295 0 obj PDPage)/contentStream[0](297 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[98](298 0 obj PDPage)/contentStream[0](300 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[99](301 0 obj PDPage)/contentStream[0](303 0 obj PDContentStream)/operators[3]/font[0](Helvetica)</vr:path>
+        </vr:errorLocation>
+      </vr:errorLocations>
+    </vr:details>
+  </vr:validationDetailsPDF>
+  <vr:validationDetailsEmbedding>
+    <vr:isValidFileEmbedding>undefined</vr:isValidFileEmbedding>
+    <vr:isValidFilename>undefined</vr:isValidFilename>
+    <vr:isValidXMP>undefined</vr:isValidXMP>
+    <vr:canExtractXML>undefined</vr:canExtractXML>
+    <vr:guidelineFromXML/>
+    <vr:versionFromXML>Syntax unknown</vr:versionFromXML>
+    <vr:versionCode>UNKNOWN</vr:versionCode>
+    <vr:documentTypeFromXML>-</vr:documentTypeFromXML>
+    <vr:variantFromXML>-</vr:variantFromXML>
+  </vr:validationDetailsEmbedding>
+  <vr:validationDetailsXML>
+    <vr:isValidXML>undefined</vr:isValidXML>
+    <vr:hasWarnings>undefined</vr:hasWarnings>
+    <vr:isValidSchema>undefined</vr:isValidSchema>
+    <vr:isValidNamespaces>undefined</vr:isValidNamespaces>
+    <vr:isValidEncoding>undefined</vr:isValidEncoding>
+    <vr:isValidCodelists>undefined</vr:isValidCodelists>
+    <vr:isValidFormat>undefined</vr:isValidFormat>
+    <vr:isValidVAT>undefined</vr:isValidVAT>
+    <vr:isValidBusinessRules>undefined</vr:isValidBusinessRules>
+  </vr:validationDetailsXML>
+</vr:validationReport>

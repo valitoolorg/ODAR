@@ -2,3 +2,17 @@ ODAR (Open Document Assessment Report)
 Copyright 2026 valitool GmbH
 
 This project includes material developed by valitool GmbH.
+
+The KoSIT CVR test reports under pilot/fixtures were developed by
+Koordinierungsstelle für IT-Standards (KoSIT), Copyright 2017-2025.
+They are distributed under the Apache License, Version 2.0.
+https://xeinkauf.de/
+
+The phorm test reports under pilot/fixtures are Copyright (C) 2022-2026
+Philip Helger (www.helger.com) and are licensed under Apache License 2.0.
+The phive reports include a synthetic test input from phive by Philip Helger.
+The Mustang report fixtures were generated with Mustangproject, Copyright
+2014 Jochen Staerk, from its public test inputs and the ODAR archival sample.
+
+The interactive API documentation uses Swagger UI. Its license and bundled
+dependency notices are in pilot/viewer/swagger-ui/.

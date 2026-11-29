@@ -1,0 +1,48 @@
+{
+  "validationDateTime":"2026-11-27T12:12:50.5600309+01:00",
+  "validationSource":{
+    "sourceTypeID":"xml",
+    "systemID":"test/schema1.xml",
+    "partialSource":false,
+    "payloadBase64":"PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+DQo8Um9vdCB4bWxucz0idXJuOmNvbS5oZWxnZXIveG1sL25zL3BoaXZlLWpzb24vMS4wIj4KICA8YmxhIC8+CjwvUm9vdD4NCg=="
+  },
+  "ves":{
+    "vesid":"org.example.odar:pilot-xsd:1",
+    "name":"ODAR synthetic XSD test",
+    "deprecated":false,
+    "status":{
+      "lastModification":"2026-11-27T12:12:50.542+01:00",
+      "type":"valid"
+    }
+  },
+  "success":false,
+  "interrupted":false,
+  "mostSevereErrorLevel":"ERROR",
+  "results":[
+    {
+      "success":"FALSE",
+      "validity":"invalid",
+      "artifactType":"xsd",
+      "artifactPathType":"classpath",
+      "artifactPath":"test/schema1.xsd",
+      "items":[
+        {
+          "errorLevel":"ERROR",
+          "errorLocationObj":{
+            "resource":"test/schema1.xml",
+            "line":21,
+            "col":10
+          },
+          "errorText":"[SAX] cvc-complex-type.2.4.a: Invalid content was found starting with element '{\"urn:com.helger/xml/ns/phive-json/1.0\":bla}'. One of '{\"urn:com.helger/xml/ns/phive-json/1.0\":A1}' is expected.",
+          "exception":{
+            "class":"org.xml.sax.SAXParseException",
+            "message":"cvc-complex-type.2.4.a: Invalid content was found starting with element '{\"urn:com.helger/xml/ns/phive-json/1.0\":bla}'. One of '{\"urn:com.helger/xml/ns/phive-json/1.0\":A1}' is expected.",
+            "stackTrace":"org.xml.sax.SAXParseException; systemId: test/schema1.xml; lineNumber: 21; columnNumber: 10; cvc-complex-type.2.4.a: Invalid content was found starting with element '{\"urn:com.helger/xml/ns/phive-json/1.0\":bla}'. One of '{\"urn:com.helger/xml/ns/phive-json/1.0\":A1}' is expected.\n1.: java.xml/com.sun.org.apache.xerces.internal.util.ErrorHandlerWrapper.createSAXParseException(ErrorHandlerWrapper.java:204)\n2.: java.xml/com.sun.org.apache.xerces.internal.util.ErrorHandlerWrapper.error(ErrorHandlerWrapper.java:135)\n3.: java.xml/com.sun.org.apache.xerces.internal.impl.XMLErrorReporter.reportError(XMLErrorReporter.java:396)\n4.: java.xml/com.sun.org.apache.xerces.internal.impl.XMLErrorReporter.reportError(XMLErrorReporter.java:327)\n5.: java.xml/com.sun.org.apache.xerces.internal.impl.XMLErrorReporter.reportError(XMLErrorReporter.java:284)\n6.: java.xml/com.sun.org.apache.xerces.internal.impl.xs.XMLSchemaValidator$XSIErrorReporter.reportError(XMLSchemaValidator.java:512)\n7.: java.xml/com.sun.org.apache.xerces.internal.impl.xs.XMLSchemaValidator.reportSchemaError(XMLSchemaValidator.java:3596)\n8.: java.xml/com.sun.org.apache.xerces.internal.impl.xs.XMLSchemaValidator.handleStartElement(XMLSchemaValidator.java:1972)\n9.: java.xml/com.sun.org.apache.xerces.internal.impl.xs.XMLSchemaValidator.emptyElement(XMLSchemaValidator.java:850)\n10.: java.xml/com.sun.org.apache.xerces.internal.impl.XMLNSDocumentScannerImpl.scanStartElement(XMLNSDocumentScannerImpl.java:351)\n11.: java.xml/com.sun.org.apache.xerces.internal.impl.XMLDocumentFragmentScannerImpl$FragmentContentDriver.next(XMLDocumentFragmentScannerImpl.java:2726)\n12.: java.xml/com.sun.org.apache.xerces.internal.impl.XMLDocumentScannerImpl.next(XMLDocumentScannerImpl.java:605)\n13.: java.xml/com.sun.org.apache.xerces.internal.impl.XMLNSDocumentScannerImpl.next(XMLNSDocumentScannerImpl.java:112)\n14.: java.xml/com.sun.org.apache.xerces.internal.impl.XMLDocumentFragmentScannerImpl.scanDocument(XMLDocumentFragmentScannerImpl.java:542)\n15.: java.xml/com.sun.org.apache.xerces.internal.parsers.XML11Configuration.parse(XML11Configuration.java:889)\n16.: java.xml/com.sun.org.apache.xerces.internal.parsers.XML11Configuration.parse(XML11Configuration.java:825)\n17.: java.xml/com.sun.org.apache.xerces.internal.jaxp.validation.StreamValidatorHelper.validate(StreamValidatorHelper.java:178)\n18.: java.xml/com.sun.org.apache.xerces.internal.jaxp.validation.ValidatorImpl.validate(ValidatorImpl.java:115)\n19.: com.helger.xml.schema.XMLSchemaValidationHelper.validate(XMLSchemaValidationHelper.java:238)\n20.: com.helger.phive.xml.xsd.ValidationExecutorXSD.applyValidation(ValidationExecutorXSD.java:100)\n21.: com.helger.phive.xml.xsd.ValidationExecutorXSD.applyValidation(ValidationExecutorXSD.java:56)\n22.: com.helger.phive.api.execute.ValidationExecutionManager.executeValidation(ValidationExecutionManager.java:182)\n23.: com.helger.phive.api.execute.IValidationExecutionManager.executeValidation(IValidationExecutionManager.java:77)\n24.: com.helger.phive.api.execute.IValidationExecutionManager.executeValidation(IValidationExecutionManager.java:58)\n25.: com.helger.phive.api.execute.ValidationExecutionManager.executeValidation(ValidationExecutionManager.java:242)\n26.: PhiveReport.main(PhiveReport.java:29)\n27.: java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\n28.: java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)\n29.: java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n30.: java.base/java.lang.reflect.Method.invoke(Method.java:569)\n31.: jdk.compiler/com.sun.tools.javac.launcher.Main.execute(Main.java:419)\n32.: jdk.compiler/com.sun.tools.javac.launcher.Main.run(Main.java:192)\n33.: jdk.compiler/com.sun.tools.javac.launcher.Main.main(Main.java:132)"
+          }
+        }
+      ],
+      "durationMS":123
+    }
+  ],
+  "durationMS":123
+}

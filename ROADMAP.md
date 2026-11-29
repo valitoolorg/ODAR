@@ -1,19 +1,21 @@
 # Roadmap
 
+ODAR is at the interoperability pilot stage. The pilot implements report profile `0.10.0`. The first public pilot and the first versioned specification draft are separate milestones.
+
 ## 1. Compare real report contracts
 
-- Pin versions of valitool 2p16 and 2p17, phive, Mustang, XVRL and KoSIT Validator 2.x/CVR. Record a source fixture, the proposed ODAR representation and a coverage status for each capability. Keep any unresolved semantics or loss visible.
-- Start with archival PDF/A, a JSON configuration document, an XML purchase order and a hybrid invoice. Include successful validation, incomplete execution, multiple findings from one rule, and a policy decision whose effect differs from the original finding severity.
-- Invite maintainers of validator and reporting projects to comment on the use cases and mappings. Use public issue threads to record the design choices and agree how releases and identifiers will be maintained.
+- **Demonstrated.** Documented the valitool report, KoSIT CVR, phive, phorm, Mustang and veraPDF contracts. The feature matrix and bidirectional mappings relate observed capabilities and known gaps to the semantic model. [Feature matrix and mappings](docs/mappings/README.md)
+- **Demonstrated.** Exercised an archival PDF/A document, a JSON configuration document and a hybrid invoice. The examples cover completed, failed, interrupted and skipped checks, repeated failures, incomplete location lists and the distinction between validation results and intake decisions. [Pilot fixtures and results](pilot/README.md#fixtures-and-observed-results)
+- **Open.** Add an XML purchase order to exercise a non-invoice XML business document. Invite external validator maintainers to review mappings and record decisions on profile and identifier maintenance in public issues.
 
-## 2. Prototype and choose the shape of the format
+## 2. Validate the common model and bindings
 
-- Compare an XVRL-compatible findings representation with an explicit XVRL/CVR mapping against the same fixtures. Check locations for non-XML inputs, component relationships, original findings, policy provenance and round-trip preservation.
-- Define versioned core concepts and optional assessment modules. Choose durable identifiers and rules for preserving unknown data, referencing findings and interpreting incomplete scope.
-- Prototype paired XML and JSON reports for cases outside invoicing as well as hybrid invoices. Exercise one XVRL/CVR source and one independent report source before settling the bindings.
+- **Demonstrated in the pilot.** Defined a semantic catalogue with BG and BT identifiers and paired XVRL XML and ODAR JSON representations. The verifier checks scope, provenance, locations, decisions, optional foreign data and source preservation. The pilot exercises native reverse mappings and reports conditional projections and losses. [Semantic model](docs/model.md) · [Pilot verification](pilot/README.md#run-the-verification)
+- **Demonstrated in the pilot.** Compared common findings from different validators on the same documents and rendered them using one viewer. The batch API example carries `accept`, `reject` and `manual-review` in both bindings. [Shared report renderer](pilot/README.md#shared-report-renderer) · [Batch intake](pilot/README.md#batch-intake-decisions)
+- **Open.** Confirm interoperability with an independent XVRL reader, especially how it presents incomplete scope. Test a focused alternative mapping against the same cases where XVRL is uncertain, document the trade-offs, and then settle the normative binding and extension rules. [Selection criteria](docs/interoperability.md#pilot-and-decision-criteria)
 
-## 3. Publish the first draft release
+## 3. Publish and stabilize the draft
 
-- Publish the specification, XSD, JSON Schema, paired fixtures and semantic checks together. Verify semantic equivalence, reference integrity, coverage, extension handling and preservation of source values.
-- Publish versioned mappings and demonstrate two independent report producers or adapters. Record unresolved gaps and use a 0.x draft release for implementer feedback.
-- Set the 1.0 compatibility contract after reader and writer implementations have exercised multiple domains. Freeze baseline fixtures and use them to verify subsequent compatible changes.
+- **Prepared.** Publish the pilot, model, mappings, demo reports, OpenAPI example, contribution guide and reproducible checks for early feedback. Deploy the static companion site and verify public access to the examples.
+- **Open.** Publish a tagged 0.x specification draft with XML and JSON schemas for the ODAR contract, paired examples, semantic conformance checks and versioned mappings. Record known limits and get feedback from independent implementers.
+- **Open.** Exercise at least two independent implementations that produce or consume ODAR, including output written directly by a validator. Use evidence from multiple document domains and frozen regression fixtures to define the 1.0 compatibility contract.

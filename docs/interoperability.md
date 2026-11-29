@@ -2,6 +2,8 @@
 
 ODAR aims to represent the reportable capabilities of existing validators, including semantics unique to one producer. This comparison is based on public specifications, source code and test artifacts. It records what each format can express and where a mapping needs evidence from fixtures. Producer-specific values and provenance should survive conversion even when ODAR also supplies a shared interpretation.
 
+The [feature matrix](mappings/features.md) summarizes supported concepts. The [bidirectional mappings](mappings/README.md) record field paths, cardinalities, evidence and discrepancies for each source.
+
 ## XVRL and KoSIT Validator 2.x
 
 XVRL is a W3C Community Group editor's draft. It defines XML report groups, detections, severities, localized messages, document and schema metadata, and validity digests. Locations can carry XPath, JSON Pointer or JSONPath, line and column, or a byte position. The draft allows foreign attributes and supplemental content at defined extension points and envisages a non-normative JSON serialization. XProc 3.1 already uses XVRL in its validation steps, including JSON Schema validation. [XVRL specification](https://spec.xproc.org/xvrl/) · [RELAX NG Compact schema](https://codeberg.org/XProc/xvrl/src/branch/main/src/main/schema/xvrl.rnc) · [XProc 3.1 validation steps](https://spec.xproc.org/3.1/validation/)
@@ -36,20 +38,26 @@ The release snapshots PDF validity, then clears the shared context for embedded 
 
 **Fixture.** Use XML-only output, a hybrid document with a failing carrier and a passing payload, and a PDF with no extractable payload. Compare the section summaries and the final producer flag, and keep an inventory of fields available only through the Java API or logging. [Validator test inputs](https://github.com/ZUGFeRD/mustangproject/blob/6bf5ab9551e2bf5510c012b8b48708e32a8bded1/validator/src/test/java/org/mustangproject/validator/ZUGFeRDValidatorTest.java)
 
-## valitool 2p17
+## valitool report
 
-The XML report namespace is `urn:valitool.org:validationreport:2p17`. The 2p17 contract separates XML, embedding and PDF report sections. The following fields are discussion inputs for a source-specific mapping.
+The valitool report contract separates XML, embedding and PDF report sections. The pilot pins the contract by its schema source commit. The following fields are discussion inputs for the [valitool report binding](mappings/valitool.md).
 
-| 2p17 source structure | Mapping question |
+| Source structure | Mapping question |
 | --- | --- |
 | `validationDetailsXML`, `validationDetailsEmbedding`, `validationDetailsPDF` | Map scope and component relationships. Determine when a section describes an actual check or supplies summary information. |
 | `isValidSchema`, `isValidBusinessRules`, `isValidXMP`, `canExtractXML` | Preserve the separate outcomes and interpret them in the scope in which valitool defines them. |
+| `profileOverride` and the detected embedding fields | Keep the explicitly applied version code separate from the detected document profile. The optional field is present even when a successfully applied override equals the detected profile. |
 | `errorType`, `errorCode`, `errorNumber`, `testID` | Carry source severity and distinct source identifiers. Assign a separate ID to each finding occurrence. |
+| XML findings with category `6000` | Preserve transport-envelope classification separately. Source SBDH schema and consistency rules, including `BR-SBDH-1` through `BR-SBDH-4` for eligible Billing and Self-Billing profiles, allow specific header or envelope/payload references. |
 | `xPath`, line and column, `originalErrormessage`, `originalTestmessage`, `relatedBTList` | Retain supplied locations, diagnostic text and references where present. |
 | `exitCode`, optional `assessmentCode`, finding-level fields such as `acceptanceImpact` and `vatAssessmentCode` | Keep each source meaning, scope and policy context explicit. Store source values even if neutral semantics require a typed extension. |
 | `guidelineFromXML`, `versionFromXML`, `documentInfo/documentDateTime` | Keep detected profile and document values distinct from the applicable ruleset and policy versions. |
 
-Create separate mappings for 2p16 and 2p17. Treat legacy output, an opt-in assessment extension and complete ODAR export as distinct integration proposals. Test any future extension with existing readers.
+Bind historical report revisions independently where their contracts differ. Treat legacy output, an opt-in assessment extension and complete ODAR export as distinct integration proposals. Test any future extension with existing readers.
+
+The producer can require a named validation profile through its API or the REST header `X-Profile`. The current report records the applied profile code in `profileOverride` after successful explicit selection. The document's detected profile stays in its existing fields. The report exposes SBDH outcomes as XML findings and has no separate envelope section. Without a recognized finding or additional provenance, the pilot leaves the wrapper structure and check coverage unasserted. [valitool report pilot cases](../pilot/README.md#valitool-report-in-the-pilot)
+
+For the valitool 3.26.10 PDF/A report, preserve the rule result separately from optional object locations. The compact XML report groups findings by rule. The detailed XML report attaches an optional set of object locations, check count and completeness to the same rule finding. The native count can exceed the number of distinct reported paths. [Compact and detailed PDF/A output](renderer-coverage.md#valitool-32610-pdfa-report-modes)
 
 ## Choosing a common basis
 

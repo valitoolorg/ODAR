@@ -1,0 +1,37 @@
+name: Deploy ODAR Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: odar-pages
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    if: github.server_url == 'https://github.com'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/configure-pages@v5
+      - run: python -m pip install markdown-it-py==4.3.0 mdurl==0.1.2
+      - run: python -B pilot/build_site.py --output pilot/output/pages
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: pilot/output/pages
+      - uses: actions/deploy-pages@v4
+        id: deployment

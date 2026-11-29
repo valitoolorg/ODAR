@@ -1,0 +1,211 @@
+{
+  "xml": {
+    "document": "odar-buyer-reference.xml",
+    "sha256": "703b43a38c2f391081a403e2313030d3b72085bcf7d76b0e3a73350f4b475806",
+    "runs": [
+      {
+        "validator": "valitool",
+        "version": "baseline",
+        "findings": [
+          {
+            "code": "BR-DE-15",
+            "severity": "error",
+            "message": "[BR-DE-15]-The invoice shall contain a Buyer reference (BT-10).",
+            "location": "/Invoice"
+          },
+          {
+            "code": "BR-DE-TMP-32",
+            "severity": "info",
+            "message": "[BR-DE-TMP-32]-An invoice should contain either BT-72 ‘Actual delivery date’, BG-14 ‘Invoicing period’ or BG-26 ‘Invoice line period’ in each invoice item to indicate the delivery/service date."
+          }
+        ]
+      },
+      {
+        "validator": "Mustang",
+        "version": "2.26.0",
+        "findings": [
+          {
+            "code": "BR-DE-15",
+            "severity": "error",
+            "message": "[BR-DE-15] Das Element \"Buyer reference\" (BT-10) muss übermittelt werden. [ID BR-DE-15] from /xslt/XR_30/XRechnung-UBL-validation.xslt)",
+            "location": "/Invoice"
+          },
+          {
+            "code": "BR-DE-TMP-32",
+            "severity": "info",
+            "message": "[BR-DE-TMP-32] Eine Rechnung sollte zur Angabe des Liefer-/Leistungsdatums entweder BT-72 \"Actual delivery date\", BG-14 \"Invoicing period\" oder in jeder Rechnungsposition BG-26 \"Invoice line period\" enthalten. [ID BR-DE-TMP-32] from /xslt/XR_30/XRechnung-UBL-validation.xslt)",
+            "location": "/Invoice"
+          }
+        ]
+      },
+      {
+        "validator": "KoSIT",
+        "version": "2.0.0-tp3-SNAPSHOT",
+        "findings": [
+          {
+            "code": "BR-DE-15",
+            "severity": "error",
+            "message": "[BR-DE-15] Das Element \"Buyer reference\" (BT-10) muss übermittelt werden.",
+            "location": "/Q{urn:oasis:names:specification:ubl:schema:xsd:Invoice-2}Invoice[1]"
+          },
+          {
+            "code": "BR-DE-TMP-32",
+            "severity": "info",
+            "message": "[BR-DE-TMP-32] Eine Rechnung sollte zur Angabe des Liefer-/Leistungsdatums entweder BT-72 \"Actual delivery date\", BG-14 \"Invoicing period\" oder in jeder Rechnungsposition BG-26 \"Invoice line period\" enthalten.",
+            "location": "/Q{urn:oasis:names:specification:ubl:schema:xsd:Invoice-2}Invoice[1]"
+          }
+        ]
+      },
+      {
+        "validator": "phive",
+        "version": "12.3.2",
+        "findings": [
+          {
+            "code": "BR-DE-15",
+            "severity": "error",
+            "message": "[BR-DE-15] Das Element \"Buyer reference\" (BT-10) muss übermittelt werden.",
+            "location": "/Q{urn:oasis:names:specification:ubl:schema:xsd:Invoice-2}Invoice[1]"
+          },
+          {
+            "code": "BR-DE-TMP-32",
+            "severity": "info",
+            "message": "[BR-DE-TMP-32] Eine Rechnung sollte zur Angabe des Liefer-/Leistungsdatums entweder BT-72 \"Actual delivery date\", BG-14 \"Invoicing period\" oder in jeder Rechnungsposition BG-26 \"Invoice line period\" enthalten.",
+            "location": "/Q{urn:oasis:names:specification:ubl:schema:xsd:Invoice-2}Invoice[1]"
+          }
+        ]
+      },
+      {
+        "validator": "phorm",
+        "version": "2.2.17",
+        "findings": [
+          {
+            "code": "BR-DE-15",
+            "severity": "error",
+            "message": "[BR-DE-15] Das Element \"Buyer reference\" (BT-10) muss übermittelt werden.",
+            "location": "/:Invoice[1]"
+          },
+          {
+            "code": "BR-DE-TMP-32",
+            "severity": "info",
+            "message": "[BR-DE-TMP-32] Eine Rechnung sollte zur Angabe des Liefer-/Leistungsdatums entweder BT-72 \"Actual delivery date\", BG-14 \"Invoicing period\" oder in jeder Rechnungsposition BG-26 \"Invoice line period\" enthalten.",
+            "location": "/:Invoice[1]"
+          }
+        ]
+      }
+    ]
+  },
+  "pdf": {
+    "document": "invalidPDF.pdf",
+    "sha256": "30b44b5ba1a0b38b8871c9bde2154bb3bdebc7b4a6f43d4579a5d46bf5634957",
+    "runs": [
+      {
+        "validator": "Mustang",
+        "version": "2.26.0",
+        "findings": [
+          {
+            "code": "ISO 19005-3:2012:6.2.4.3:2",
+            "severity": "error",
+            "message": "DeviceRGB shall only be used if a device independent DefaultRGB colour space has been set when the DeviceRGB colour space is used, or if the file has a PDF/A OutputIntent that contains an RGB destination profile",
+            "location": "root/document[0]/pages[0](8 0 obj PDPage)/contentStream[0](19 0 obj PDContentStream)/operators[5]/xObject[0](34 0 obj PDXImage)/imageCS[0]"
+          },
+          {
+            "code": "ISO 19005-3:2012:6.2.4.3:2",
+            "severity": "error",
+            "message": "DeviceRGB shall only be used if a device independent DefaultRGB colour space has been set when the DeviceRGB colour space is used, or if the file has a PDF/A OutputIntent that contains an RGB destination profile",
+            "location": "root/document[0]/pages[1](9 0 obj PDPage)/contentStream[0](22 0 obj PDContentStream)/operators[5]/xObject[0](35 0 obj PDXImage)/imageCS[0]"
+          },
+          {
+            "code": "ISO 19005-3:2012:6.2.4.3:2",
+            "severity": "error",
+            "message": "DeviceRGB shall only be used if a device independent DefaultRGB colour space has been set when the DeviceRGB colour space is used, or if the file has a PDF/A OutputIntent that contains an RGB destination profile",
+            "location": "root/document[0]/pages[2](10 0 obj PDPage)/contentStream[0](25 0 obj PDContentStream)/operators[5]/xObject[0](36 0 obj PDXImage)/imageCS[0]"
+          },
+          {
+            "code": "ISO 19005-3:2012:6.2.4.3:2",
+            "severity": "error",
+            "message": "DeviceRGB shall only be used if a device independent DefaultRGB colour space has been set when the DeviceRGB colour space is used, or if the file has a PDF/A OutputIntent that contains an RGB destination profile",
+            "location": "root/document[0]/pages[3](11 0 obj PDPage)/contentStream[0](28 0 obj PDContentStream)/operators[5]/xObject[0](37 0 obj PDXImage)/imageCS[0]"
+          },
+          {
+            "code": "ISO 19005-3:2012:6.2.4.3:2",
+            "severity": "error",
+            "message": "DeviceRGB shall only be used if a device independent DefaultRGB colour space has been set when the DeviceRGB colour space is used, or if the file has a PDF/A OutputIntent that contains an RGB destination profile",
+            "location": "root/document[0]/pages[4](12 0 obj PDPage)/contentStream[0](31 0 obj PDContentStream)/operators[5]/xObject[0](38 0 obj PDXImage)/imageCS[0]"
+          }
+        ]
+      },
+      {
+        "validator": "phorm",
+        "version": "2.2.17",
+        "findings": [
+          {
+            "code": "VERAPDF-6.2.4.3-2",
+            "severity": "error",
+            "message": "DeviceRGB shall only be used if a device independent DefaultRGB colour space has been set when the DeviceRGB colour space is used, or if the file has a PDF/A OutputIntent that contains an RGB destination profile",
+            "location": "root/document[0]/pages[0](8 0 obj PDPage)/contentStream[0](19 0 obj PDContentStream)/operators[5]/xObject[0](34 0 obj PDXImage)/imageCS[0]"
+          },
+          {
+            "code": "VERAPDF-6.2.4.3-2",
+            "severity": "error",
+            "message": "DeviceRGB shall only be used if a device independent DefaultRGB colour space has been set when the DeviceRGB colour space is used, or if the file has a PDF/A OutputIntent that contains an RGB destination profile",
+            "location": "root/document[0]/pages[1](9 0 obj PDPage)/contentStream[0](22 0 obj PDContentStream)/operators[5]/xObject[0](35 0 obj PDXImage)/imageCS[0]"
+          },
+          {
+            "code": "VERAPDF-6.2.4.3-2",
+            "severity": "error",
+            "message": "DeviceRGB shall only be used if a device independent DefaultRGB colour space has been set when the DeviceRGB colour space is used, or if the file has a PDF/A OutputIntent that contains an RGB destination profile",
+            "location": "root/document[0]/pages[2](10 0 obj PDPage)/contentStream[0](25 0 obj PDContentStream)/operators[5]/xObject[0](36 0 obj PDXImage)/imageCS[0]"
+          },
+          {
+            "code": "VERAPDF-6.2.4.3-2",
+            "severity": "error",
+            "message": "DeviceRGB shall only be used if a device independent DefaultRGB colour space has been set when the DeviceRGB colour space is used, or if the file has a PDF/A OutputIntent that contains an RGB destination profile",
+            "location": "root/document[0]/pages[3](11 0 obj PDPage)/contentStream[0](28 0 obj PDContentStream)/operators[5]/xObject[0](37 0 obj PDXImage)/imageCS[0]"
+          },
+          {
+            "code": "VERAPDF-6.2.4.3-2",
+            "severity": "error",
+            "message": "DeviceRGB shall only be used if a device independent DefaultRGB colour space has been set when the DeviceRGB colour space is used, or if the file has a PDF/A OutputIntent that contains an RGB destination profile",
+            "location": "root/document[0]/pages[4](12 0 obj PDPage)/contentStream[0](31 0 obj PDContentStream)/operators[5]/xObject[0](38 0 obj PDXImage)/imageCS[0]"
+          }
+        ]
+      },
+      {
+        "validator": "veraPDF",
+        "version": "1.30.2",
+        "findings": [
+          {
+            "code": "ISO 19005-3:2012:6.2.4.3:2",
+            "severity": "error",
+            "message": "DeviceRGB colour space is used without RGB output intent profile",
+            "location": "root/document[0]/pages[0](8 0 obj PDPage)/contentStream[0](19 0 obj PDContentStream)/operators[5]/xObject[0](34 0 obj PDXImage)/imageCS[0]"
+          },
+          {
+            "code": "ISO 19005-3:2012:6.2.4.3:2",
+            "severity": "error",
+            "message": "DeviceRGB colour space is used without RGB output intent profile",
+            "location": "root/document[0]/pages[1](9 0 obj PDPage)/contentStream[0](22 0 obj PDContentStream)/operators[5]/xObject[0](35 0 obj PDXImage)/imageCS[0]"
+          },
+          {
+            "code": "ISO 19005-3:2012:6.2.4.3:2",
+            "severity": "error",
+            "message": "DeviceRGB colour space is used without RGB output intent profile",
+            "location": "root/document[0]/pages[2](10 0 obj PDPage)/contentStream[0](25 0 obj PDContentStream)/operators[5]/xObject[0](36 0 obj PDXImage)/imageCS[0]"
+          },
+          {
+            "code": "ISO 19005-3:2012:6.2.4.3:2",
+            "severity": "error",
+            "message": "DeviceRGB colour space is used without RGB output intent profile",
+            "location": "root/document[0]/pages[3](11 0 obj PDPage)/contentStream[0](28 0 obj PDContentStream)/operators[5]/xObject[0](37 0 obj PDXImage)/imageCS[0]"
+          },
+          {
+            "code": "ISO 19005-3:2012:6.2.4.3:2",
+            "severity": "error",
+            "message": "DeviceRGB colour space is used without RGB output intent profile",
+            "location": "root/document[0]/pages[4](12 0 obj PDPage)/contentStream[0](31 0 obj PDContentStream)/operators[5]/xObject[0](38 0 obj PDXImage)/imageCS[0]"
+          }
+        ]
+      }
+    ]
+  }
+}

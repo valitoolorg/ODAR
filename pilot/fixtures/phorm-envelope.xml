@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+    Copyright (C) 2022-2026 Philip Helger (www.helger.com)
+    philip[at]helger[dot]com
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+            http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+
+-->
+<!-- ODAR adaptation of the upstream SBDH response with synthetic party and document identifiers. -->
+<validationResults>
+    <SyntaxID>ubl2-invoice</SyntaxID>
+    <SyntaxVersion>2.1</SyntaxVersion>
+    <SenderID>iso6523-actorid-upis::9915:ODAR-DEMO-PAYLOAD-SENDER</SenderID>
+    <ReceiverID>iso6523-actorid-upis::9922:ODAR-DEMO-PAYLOAD-RECEIVER</ReceiverID>
+    <DocTypeID>busdox-docid-qns::urn:oasis:names:specification:ubl:schema:xsd:Invoice-2::Invoice##urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0::2.1</DocTypeID>
+    <ProcessID>cenbii-procid-ubl::urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</ProcessID>
+    <CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</CustomizationID>
+    <BusinessDocumentID>ODAR-DEMO-SBDH-001</BusinessDocumentID>
+    <SenderName>ODAR Example Supplier</SenderName>
+    <SenderCountryCode>GB</SenderCountryCode>
+    <ReceiverName>ODAR Example Buyer</ReceiverName>
+    <ReceiverCountryCode>SE</ReceiverCountryCode>
+    <VESID>eu.peppol.bis3:invoice:latest-active</VESID>
+    <ProfileName>Peppol BIS Billing UBL Invoice V3</ProfileName>
+    <Flag>IsEN16931-2017CIUS</Flag>
+    <Wrapper>SBDH</Wrapper>
+    <invocationDateTime>2026-07-02T11:09:47.50873Z</invocationDateTime>
+    <invocationDurationMillis>616</invocationDurationMillis>
+    <validationDateTime>2026-07-02T13:09:47.509573+02:00</validationDateTime>
+    <validationSource>
+        <sourceTypeID>xml</sourceTypeID>
+        <partialSource>true</partialSource>
+    </validationSource>
+    <ves>
+        <vesid>eu.peppol.bis3:invoice:2025.11</vesid>
+        <name>OpenPeppol UBL Invoice (2025.11) (aka BIS Billing 3.0.20)</name>
+        <deprecated>false</deprecated>
+        <status>
+            <lastModification>2026-07-02T13:09:47.467+02:00</lastModification>
+            <type>valid</type>
+            <validFrom>2026-02-23T00:00:00Z</validFrom>
+        </status>
+    </ves>
+    <success>false</success>
+    <interrupted>false</interrupted>
+    <mostSevereErrorLevel>ERROR</mostSevereErrorLevel>
+    <result>
+        <success>FALSE</success>
+        <validity>invalid</validity>
+        <artifactType>peppol-sbdh</artifactType>
+        <artifactPathType>classpath</artifactPathType>
+        <artifactPath>peppol-sbdh/PeppolSBDHDataReader</artifactPath>
+        <item>
+            <errorLevel>ERROR</errorLevel>
+            <errorFieldName>Sender/Identifier</errorFieldName>
+            <errorText>The SBDH sender 'iso6523-actorid-upis::0088:ODAR-DEMO-ENVELOPE-SENDER' differs from the payload sender ID 'iso6523-actorid-upis::9915:ODAR-DEMO-PAYLOAD-SENDER' - they must match according to Peppol BIS Billing rules</errorText>
+        </item>
+        <item>
+            <errorLevel>ERROR</errorLevel>
+            <errorFieldName>Receiver/Identifier</errorFieldName>
+            <errorText>The SBDH receiver 'iso6523-actorid-upis::0088:ODAR-DEMO-ENVELOPE-RECEIVER' differs from the payload receiver ID 'iso6523-actorid-upis::9922:ODAR-DEMO-PAYLOAD-RECEIVER' - they must match according to Peppol BIS Billing rules</errorText>
+        </item>
+        <durationMS>40</durationMS>
+    </result>
+    <result>
+        <success>TRUE</success>
+        <validity>valid</validity>
+        <artifactType>xsd</artifactType>
+        <artifactPathType>classpath</artifactPathType>
+        <artifactPath>external/schemas/ubl21/maindoc/UBL-Invoice-2.1.xsd</artifactPath>
+        <durationMS>83</durationMS>
+    </result>
+    <result>
+        <success>TRUE</success>
+        <validity>valid</validity>
+        <artifactType>schematron-xslt</artifactType>
+        <artifactPathType>classpath</artifactPathType>
+        <artifactPath>external/schematron/openpeppol/2025.11/xslt/CEN-EN16931-UBL.xslt</artifactPath>
+        <durationMS>420</durationMS>
+    </result>
+    <result>
+        <success>TRUE</success>
+        <validity>valid</validity>
+        <artifactType>schematron-xslt</artifactType>
+        <artifactPathType>classpath</artifactPathType>
+        <artifactPath>external/schematron/openpeppol/2025.11/xslt/PEPPOL-EN16931-UBL.xslt</artifactPath>
+        <durationMS>99</durationMS>
+    </result>
+    <durationMS>644</durationMS>
+</validationResults>

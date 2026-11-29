@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<report>
+  <jobs>
+    <job>
+      <validationReport jobEndStatus="normal" profileName="PDF/A-3u validation profile" statement="PDF file is not compliant with Validation Profile requirements." isCompliant="false">
+        <details passedRules="147" failedRules="1" passedChecks="692" failedChecks="5">
+          <rule specification="ISO 19005-3:2012" clause="6.2.4.3" testNumber="2" status="failed" failedChecks="5">
+            <description>DeviceRGB shall only be used if a device independent DefaultRGB colour space has been set when the DeviceRGB colour space is used, or if the file has a PDF/A OutputIntent that contains an RGB destination profile</description>
+            <object>PDDeviceRGB</object>
+            <test>gOutputCS != null &amp;&amp; gOutputCS == "RGB "</test>
+            <check status="failed">
+              <context>root/document[0]/pages[0](8 0 obj PDPage)/contentStream[0](19 0 obj PDContentStream)/operators[5]/xObject[0](34 0 obj PDXImage)/imageCS[0]</context>
+              <errorMessage>DeviceRGB colour space is used without RGB output intent profile</errorMessage>
+            </check>
+            <check status="failed">
+              <context>root/document[0]/pages[1](9 0 obj PDPage)/contentStream[0](22 0 obj PDContentStream)/operators[5]/xObject[0](35 0 obj PDXImage)/imageCS[0]</context>
+              <errorMessage>DeviceRGB colour space is used without RGB output intent profile</errorMessage>
+            </check>
+            <check status="failed">
+              <context>root/document[0]/pages[2](10 0 obj PDPage)/contentStream[0](25 0 obj PDContentStream)/operators[5]/xObject[0](36 0 obj PDXImage)/imageCS[0]</context>
+              <errorMessage>DeviceRGB colour space is used without RGB output intent profile</errorMessage>
+            </check>
+            <check status="failed">
+              <context>root/document[0]/pages[3](11 0 obj PDPage)/contentStream[0](28 0 obj PDContentStream)/operators[5]/xObject[0](37 0 obj PDXImage)/imageCS[0]</context>
+              <errorMessage>DeviceRGB colour space is used without RGB output intent profile</errorMessage>
+            </check>
+            <check status="failed">
+              <context>root/document[0]/pages[4](12 0 obj PDPage)/contentStream[0](31 0 obj PDContentStream)/operators[5]/xObject[0](38 0 obj PDXImage)/imageCS[0]</context>
+              <errorMessage>DeviceRGB colour space is used without RGB output intent profile</errorMessage>
+            </check>
+          </rule>
+        </details>
+      </validationReport>
+    </job>
+  </jobs>
+</report>

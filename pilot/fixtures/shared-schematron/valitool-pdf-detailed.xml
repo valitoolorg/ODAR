@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<vr:validationReport xmlns:vr="urn:valitool.org:validationreport:2p17">
+  <vr:fileName>invalidPDF.pdf</vr:fileName>
+  <vr:originalFileHash>30b44b5ba1a0b38b8871c9bde2154bb3bdebc7b4a6f43d4579a5d46bf5634957</vr:originalFileHash>
+  <vr:xmlHash>5203ba77a991466a7fc65f144abbf3eb8b45082686ef9c10aa07c79513e73ada</vr:xmlHash>
+  <vr:documentNumber></vr:documentNumber>
+  <vr:documentDateTime></vr:documentDateTime>
+  <vr:documentSeller></vr:documentSeller>
+  <vr:documentSellerCountry></vr:documentSellerCountry>
+  <vr:checkDateTime>2026-11-29T15:24:01.304+01:00</vr:checkDateTime>
+  <vr:checkMode>HYBRID_DOCUMENT</vr:checkMode>
+  <vr:languageCode>en</vr:languageCode>
+  <vr:checkerVersionPDF>2026-11-29:3.26.10</vr:checkerVersionPDF>
+  <vr:checkerVersionXML>2026-11-29:3.26.10 with Config Version 2026/11/09 23:52:29</vr:checkerVersionXML>
+  <vr:disclaimer>The validation result and the associated recommendation for action do not constitute legal, tax or business advice, nor can they replace individual advice. We constantly strive for the highest level of care in the implementation of Valitool, however, valitool GmbH is not liable for the accuracy, timeliness and completeness of the information and results. The validation results and recommendations for action are not based on the specific circumstances of an individual or legal entity, so professional advice should always be sought in specific cases. valitool GmbH does not accept any responsibility for decisions made by the user of valitool® based on the validation results and recommendations.</vr:disclaimer>
+  <vr:isValid>false</vr:isValid>
+  <vr:exitCode>17</vr:exitCode>
+  <vr:assessmentCode>REJECT</vr:assessmentCode>
+  <vr:validationDetailsPDF>
+    <vr:isValid>false</vr:isValid>
+    <vr:foundFlavour>PDFA_3_U</vr:foundFlavour>
+    <vr:details>
+      <vr:errorCounter>1</vr:errorCounter>
+      <vr:errorType>2</vr:errorType>
+      <vr:errorCategory>1000</vr:errorCategory>
+      <vr:errorDescription>DeviceRGB colour space is used without RGB output intent profile. DeviceRGB shall
+        only be used if a device independent DefaultRGB colour space has been set when the DeviceRGB colour space is
+        used, or if the file has a PDF/A OutputIntent that contains an RGB destination profile</vr:errorDescription>
+      <vr:errorNumber>1002</vr:errorNumber>
+      <vr:errorCode>ISO_19005_3#6.2.4.3#2</vr:errorCode>
+      <vr:testID>ISO_19005_3#6.2.4.3#2</vr:testID>
+      <vr:originalErrormessage>DeviceRGB colour space is used without RGB output intent profile</vr:originalErrormessage>
+      <vr:originalTestmessage>DeviceRGB shall only be used if a device independent DefaultRGB colour space has been set when the DeviceRGB colour space is used, or if the file has a PDF/A OutputIntent that contains an RGB destination profile</vr:originalTestmessage>
+      <vr:errorLocations pathFormat="VERAPDF_CONTEXT" failedChecks="5" complete="true">
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[0](8 0 obj PDPage)/contentStream[0](19 0 obj PDContentStream)/operators[5]/xObject[0](34 0 obj PDXImage)/imageCS[0]</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[1](9 0 obj PDPage)/contentStream[0](22 0 obj PDContentStream)/operators[5]/xObject[0](35 0 obj PDXImage)/imageCS[0]</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[2](10 0 obj PDPage)/contentStream[0](25 0 obj PDContentStream)/operators[5]/xObject[0](36 0 obj PDXImage)/imageCS[0]</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[3](11 0 obj PDPage)/contentStream[0](28 0 obj PDContentStream)/operators[5]/xObject[0](37 0 obj PDXImage)/imageCS[0]</vr:path>
+        </vr:errorLocation>
+        <vr:errorLocation>
+          <vr:path>root/document[0]/pages[4](12 0 obj PDPage)/contentStream[0](31 0 obj PDContentStream)/operators[5]/xObject[0](38 0 obj PDXImage)/imageCS[0]</vr:path>
+        </vr:errorLocation>
+      </vr:errorLocations>
+    </vr:details>
+  </vr:validationDetailsPDF>
+  <vr:validationDetailsEmbedding>
+    <vr:isValidFileEmbedding>true</vr:isValidFileEmbedding>
+    <vr:isValidFilename>true</vr:isValidFilename>
+    <vr:isValidXMP>true</vr:isValidXMP>
+    <vr:canExtractXML>true</vr:canExtractXML>
+    <vr:guidelineFromXML>urn:cen.eu:en16931:2017</vr:guidelineFromXML>
+    <vr:versionFromXML>ZUGFeRD 2.x COMFORT, Factur-X 1.0x EN16931</vr:versionFromXML>
+    <vr:versionCode>DE-ZF-2p0-EN</vr:versionCode>
+    <vr:documentTypeFromXML>INVOICE</vr:documentTypeFromXML>
+    <vr:variantFromXML>EN16931</vr:variantFromXML>
+  </vr:validationDetailsEmbedding>
+  <vr:validationDetailsXML>
+    <vr:isValidXML>false</vr:isValidXML>
+    <vr:hasWarnings>true</vr:hasWarnings>
+    <vr:isValidSchema>true</vr:isValidSchema>
+    <vr:isValidNamespaces>true</vr:isValidNamespaces>
+    <vr:isValidEncoding>true</vr:isValidEncoding>
+    <vr:isValidCodelists>true</vr:isValidCodelists>
+    <vr:isValidFormat>true</vr:isValidFormat>
+    <vr:isValidVAT>true</vr:isValidVAT>
+    <vr:isValidBusinessRules>true</vr:isValidBusinessRules>
+  </vr:validationDetailsXML>
+</vr:validationReport>

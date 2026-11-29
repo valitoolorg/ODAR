@@ -1,0 +1,57 @@
+{
+  "validator": {
+    "name": "python-jsonschema",
+    "version": "4.26.0"
+  },
+  "document": "config.json",
+  "schema": {
+    "href": "config.schema.json",
+    "dialect": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "mode": "all-checks",
+  "state": "completed",
+  "checks": [
+    {
+      "instancePointer": "",
+      "schemaPointer": "",
+      "state": "completed",
+      "valid": true,
+      "findings": []
+    },
+    {
+      "instancePointer": "",
+      "schemaPointer": "/allOf/0",
+      "state": "completed",
+      "valid": false,
+      "findings": [
+        {
+          "keyword": "required",
+          "message": "'deploymentName' is a required property",
+          "instancePointer": "",
+          "schemaPointer": "/allOf/0/required"
+        },
+        {
+          "keyword": "enum",
+          "message": "'legacy' is not one of ['strict', 'off']",
+          "instancePointer": "/listeners~1edge/0/tls~0mode",
+          "schemaPointer": "/allOf/0/properties/listeners~1edge/items/properties/tls~0mode/enum"
+        }
+      ]
+    },
+    {
+      "instancePointer": "",
+      "schemaPointer": "/allOf/1",
+      "state": "completed",
+      "valid": false,
+      "findings": [
+        {
+          "keyword": "minimum",
+          "message": "0 is less than the minimum of 1",
+          "instancePointer": "/limits/maxConnections",
+          "schemaPointer": "/allOf/1/properties/limits/properties/maxConnections/minimum"
+        }
+      ]
+    }
+  ],
+  "valid": false
+}

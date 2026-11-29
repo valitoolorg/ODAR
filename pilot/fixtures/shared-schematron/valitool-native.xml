@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<vr:validationReport xmlns:vr="urn:valitool.org:validationreport:2p17">
+    <vr:fileName>odar-buyer-reference.xml</vr:fileName>
+    <vr:originalFileHash>703b43a38c2f391081a403e2313030d3b72085bcf7d76b0e3a73350f4b475806</vr:originalFileHash>
+    <vr:xmlHash>703b43a38c2f391081a403e2313030d3b72085bcf7d76b0e3a73350f4b475806</vr:xmlHash>
+    <vr:documentNumber>ODAR-DEMO-001</vr:documentNumber>
+    <vr:documentDateTime>2026-08-17</vr:documentDateTime>
+    <vr:documentSeller>ODAR Demo Seller</vr:documentSeller>
+    <vr:documentSellerCountry>DE</vr:documentSellerCountry>
+    <vr:documentInfo>
+        <vr:sellerElectronicAddress schemeID="EM">seller@example.invalid</vr:sellerElectronicAddress>
+        <vr:buyerElectronicAddress schemeID="EM">buyer@example.invalid</vr:buyerElectronicAddress>
+    </vr:documentInfo>
+    <vr:checkDateTime>2026-11-28T22:33:46.265+01:00</vr:checkDateTime>
+    <vr:checkMode>XML_ONLY</vr:checkMode>
+    <vr:languageCode>en</vr:languageCode>
+    <vr:checkerVersionXML>XML.valitool baseline capture</vr:checkerVersionXML>
+    <vr:disclaimer>The validation result and the associated recommendation for action do not constitute legal, tax or business advice, nor can they replace individual advice. We constantly strive for the highest level of care in the implementation of Valitool, however, valitool GmbH is not liable for the accuracy, timeliness and completeness of the information and results. The validation results and recommendations for action are not based on the specific circumstances of an individual or legal entity, so professional advice should always be sought in specific cases. valitool GmbH does not accept any responsibility for decisions made by the user of valitool® based on the validation results and recommendations.</vr:disclaimer>
+    <vr:isValid>false</vr:isValid>
+    <vr:exitCode>25</vr:exitCode>
+    <vr:validationDetailsEmbedding>
+        <vr:isValidFileEmbedding>undefined</vr:isValidFileEmbedding>
+        <vr:isValidFilename>undefined</vr:isValidFilename>
+        <vr:isValidXMP>undefined</vr:isValidXMP>
+        <vr:canExtractXML>undefined</vr:canExtractXML>
+        <vr:guidelineFromXML>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</vr:guidelineFromXML>
+        <vr:versionFromXML>XRechnung 3.0.2 UBL Invoice</vr:versionFromXML>
+        <vr:versionCode>DE-X-3p0p0-UI</vr:versionCode>
+        <vr:documentTypeFromXML>INVOICE</vr:documentTypeFromXML>
+        <vr:variantFromXML>XRECHNUNG</vr:variantFromXML>
+    </vr:validationDetailsEmbedding>
+    <vr:validationDetailsXML>
+        <vr:isValidXML>false</vr:isValidXML>
+        <vr:hasWarnings>true</vr:hasWarnings>
+        <vr:isValidSchema>true</vr:isValidSchema>
+        <vr:isValidNamespaces>true</vr:isValidNamespaces>
+        <vr:isValidEncoding>true</vr:isValidEncoding>
+        <vr:isValidCodelists>true</vr:isValidCodelists>
+        <vr:isValidFormat>true</vr:isValidFormat>
+        <vr:isValidVAT>false</vr:isValidVAT>
+        <vr:isValidBusinessRules>false</vr:isValidBusinessRules>
+        <vr:details>
+            <vr:errorCounter>1</vr:errorCounter>
+            <vr:errorType>2</vr:errorType>
+            <vr:errorCategory>4000</vr:errorCategory>
+            <vr:errorDescription>[BR-DE-15]-The invoice shall contain a Buyer reference (BT-10).---This is the developer edition of Valitool. It may only be used for developing purposes and not in an productive environment!</vr:errorDescription>
+            <vr:errorNumber>4002</vr:errorNumber>
+            <vr:errorCode>BR-DE-15</vr:errorCode>
+            <vr:errorProfile>0</vr:errorProfile>
+            <vr:lineNumber>76</vr:lineNumber>
+            <vr:nodeName>BuyerReference</vr:nodeName>
+            <vr:xPath>/Invoice</vr:xPath>
+            <vr:columnNumber>1</vr:columnNumber>
+            <vr:relatedBTList>
+                <vr:relatedBT ID="BT-10">Buyer reference, BT-10</vr:relatedBT>
+            </vr:relatedBTList>
+            <vr:errorTypeDE>3</vr:errorTypeDE>
+        </vr:details>
+        <vr:details>
+            <vr:errorCounter>2</vr:errorCounter>
+            <vr:errorType>1</vr:errorType>
+            <vr:errorCategory>3000</vr:errorCategory>
+            <vr:errorDescription>[VD-Valitool-108]-Under Section 14 of the German Value Added Tax Act (UStG), the date of supply or other service is a mandatory piece of information. This information is missing from the XML file in a structured format. You can specify it at document level as a date or billing period, or alternatively for all line items. Please check whether you are required to provide this information in your business relationship.---This is the developer edition of Valitool. It may only be used for developing purposes and not in an productive environment!</vr:errorDescription>
+            <vr:errorNumber>3011</vr:errorNumber>
+            <vr:errorCode>VD-Valitool-108</vr:errorCode>
+            <vr:errorProfile>0</vr:errorProfile>
+            <vr:relatedBTList>
+                <vr:relatedBT ID="BT-72">Actual delivery date, BT-72</vr:relatedBT>
+            </vr:relatedBTList>
+            <vr:errorTypeDE>2</vr:errorTypeDE>
+        </vr:details>
+        <vr:details>
+            <vr:errorCounter>3</vr:errorCounter>
+            <vr:errorType>1</vr:errorType>
+            <vr:errorCategory>3000</vr:errorCategory>
+            <vr:errorDescription>[VD-Valitool-71]-No mandatory regulatory information such as management details, registered office, Commercial Register / Companies House registration, or similar legal disclosures was detected. Depending on the country and legal form, this information should be provided either in BT-33 with the corresponding identifier in BT-30 (e.g. company registration number) or as free text in BT-22 with BT-21 = REG.---This is the developer edition of Valitool. It may only be used for developing purposes and not in an productive environment!</vr:errorDescription>
+            <vr:errorNumber>3007</vr:errorNumber>
+            <vr:errorCode>VD-Valitool-71</vr:errorCode>
+            <vr:errorProfile>0</vr:errorProfile>
+            <vr:lineNumber>12</vr:lineNumber>
+            <vr:columnNumber>3</vr:columnNumber>
+            <vr:relatedBTList>
+                <vr:relatedBT ID="BG-0">Invoice, BG-0</vr:relatedBT>
+            </vr:relatedBTList>
+            <vr:errorTypeDE>5</vr:errorTypeDE>
+        </vr:details>
+        <vr:details>
+            <vr:errorCounter>4</vr:errorCounter>
+            <vr:errorType>3</vr:errorType>
+            <vr:errorCategory>3000</vr:errorCategory>
+            <vr:errorDescription>[BR-DE-TMP-32]-An invoice should contain either BT-72 ‘Actual delivery date’, BG-14 ‘Invoicing period’ or BG-26 ‘Invoice line period’ in each invoice item to indicate the delivery/service date.---This is the developer edition of Valitool. It may only be used for developing purposes and not in an productive environment!</vr:errorDescription>
+            <vr:errorNumber>3007</vr:errorNumber>
+            <vr:errorCode>BR-DE-TMP-32</vr:errorCode>
+            <vr:errorProfile>0</vr:errorProfile>
+            <vr:errorTypeDE>5</vr:errorTypeDE>
+        </vr:details>
+        <vr:details>
+            <vr:errorCounter>5</vr:errorCounter>
+            <vr:errorType>3</vr:errorType>
+            <vr:errorCategory>4000</vr:errorCategory>
+            <vr:errorDescription>---This is the developer edition of Valitool. It may only be used for developing purposes and not in an productive environment!</vr:errorDescription>
+            <vr:errorNumber>3007</vr:errorNumber>
+            <vr:errorCode></vr:errorCode>
+            <vr:errorProfile>0</vr:errorProfile>
+        </vr:details>
+    </vr:validationDetailsXML>
+</vr:validationReport>
