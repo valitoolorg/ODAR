@@ -1,5 +1,7 @@
 """Render the repository mappings with local links to the served semantic model."""
 
+from pathlib import PurePosixPath
+import posixpath
 import re
 from urllib.parse import urlsplit
 
@@ -36,7 +38,12 @@ def build_mapping_pages(output, css, markdown):
                     fragment = "#" + href.fragment if href.fragment else ""
                     child.attrSet("href", link_targets[href.path] + fragment)
                 else:
-                    child.attrs.pop("href")
+                    repo_path = PurePosixPath(posixpath.normpath(f"docs/mappings/{href.path}"))
+                    if repo_path.parts[0] == ".." or not (PILOT.parent / repo_path).is_file():
+                        raise ValueError(f"Missing mapping link target in {filename}: {href.path}")
+                    fragment = "#" + href.fragment if href.fragment else ""
+                    child.attrSet("href", "https://github.com/valitoolorg/ODAR/blob/main/"
+                                  + repo_path.as_posix() + fragment)
         rendered = markdown.renderer.render(tokens, markdown.options, {})
         body = f'<main>{nav}<article class="site-intro mapping-document">{rendered}</article></main>'
         (output / route).write_text(page(title, css, body, section="mappings"), encoding="utf-8", newline="\n")

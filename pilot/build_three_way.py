@@ -8,7 +8,7 @@ from xml.etree import ElementTree as ET
 
 from copy import deepcopy
 
-from adapters import report_bytes, source_tree, valitool
+from adapters import VALITOOL, qualified, report_bytes, source_tree, valitool
 from layered import layered
 from model_catalog import index_bindings
 from render_report import NS
@@ -80,8 +80,29 @@ def odar_keys(node, rules):
             yield f"{subject}-hash"
 
 
-def pane(label, xml, tree, keys):
+def document_locator(root, expected):
+    """Identify only the source locator of the shared input document."""
+    if root.tag == qualified(VALITOOL, "validationReport"):
+        node, attribute = root.find(f"./{qualified(VALITOOL, 'fileName')}"), None
+    elif root.tag == "validation":
+        node, attribute = root, "filename"
+    elif root.tag == "validationResults":
+        node, attribute = root.find("validationSource/systemID"), None
+    elif root.tag == "report":
+        node, attribute = root.find("jobs/job/item/name"), None
+    else:
+        node, attribute = root.find("x:metadata/x:document", NS), "href"
+    if node is None:
+        return None, None
+    value = node.get(attribute) if attribute else node.text
+    if value != expected:
+        return None, None
+    return node, attribute
+
+
+def pane(label, xml, tree, keys, document):
     rows, indexes, lines = flatten(tree, xml)
+    document_node, document_attribute = document_locator(tree, document)
     for node, index in indexes.items():
         row = rows[index]
         row["keys"] = list(keys(node))
@@ -91,12 +112,17 @@ def pane(label, xml, tree, keys):
             row["keyAttributes"] = {f"path:{node.get('path')}": "path"}
         if node.get("failedChecks") is not None and "failed-checks" in row["keys"]:
             row.setdefault("keyAttributes", {})["failed-checks"] = "failedChecks"
+        if node is document_node:
+            row["keys"].append("document-locator")
+            if document_attribute is not None:
+                row.setdefault("keyAttributes", {})["document-locator"] = document_attribute
     return {"label": label, "rows": rows, "lines": lines}
 
 
 def build_three_way(output, css, terms):
     bindings = index_bindings(terms)
     links = {
+        "document-locator": ("xvrl:document", "xvrl:document/@href"),
         "rule": ("xvrl:detection",),
         "rule-id": ("xvrl:detection/@code",),
         "primary-outcome-code": ("odar:primaryValidationOutcomeCode",),
@@ -144,7 +170,8 @@ def build_three_way(output, css, terms):
         baseline_native = read_report(valitool(formats[0][1].read_bytes()))
         code = baseline_native.find("x:metadata/x:supplemental/o:primaryValidationOutcomeCode", NS)
         center_root.find("x:metadata/x:supplemental", NS).append(deepcopy(code))
-        center = pane("ODAR XML", report_bytes(center_root), center_root, lambda node: odar_keys(node, rules))
+        document = case["document"]
+        center = pane("ODAR XML", report_bytes(center_root), center_root, lambda node: odar_keys(node, rules), document)
         native = []
         for label, path in formats:
             xml = path.read_bytes()
@@ -154,7 +181,20 @@ def build_three_way(output, css, terms):
                 excerpt.append(root.find("pdf"))
                 root = excerpt
                 xml = ET.tostring(excerpt)
-            native.append(pane(label, xml, root, lambda node: native_keys(node, rules, case["sha256"])))
+            native.append(pane(label, xml, root, lambda node: native_keys(node, rules, case["sha256"]), document))
+        center_keys = {key for row in center["rows"] for key in row["keys"]}
+        for report in (*native, center):
+            for row in report["rows"]:
+                for key in row["keys"]:
+                    if key not in center_keys or key.split(":", 1)[0] not in definitions:
+                        raise ValueError(f"{report['label']} mapping has no ODAR field or model term: {key}")
+        expected_locators = {"valitool report", "KoSIT CVR", "phive", "Mustang", "ODAR XML"} if kind == "xml" else {
+            "valitool report (detailed)", "valitool report (compact)", "Mustang", "ODAR XML",
+        }
+        for report in (*native, center):
+            count = sum("document-locator" in row["keys"] for row in report["rows"])
+            if report["label"] in expected_locators and count != 1:
+                raise ValueError(f"{report['label']} has no unique locator for {document}")
         required_rule = "BR-DE-15" if kind == "xml" else PDF_CODE
         for report in (*native, center):
             if not any(f"rule:{required_rule}" in row["keys"] for row in report["rows"]):

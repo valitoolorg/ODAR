@@ -16,7 +16,8 @@ function addOptions(select, labels) {
 function nearestKeys(report, index) {
   while (index !== null) {
     const row = report.rows[index];
-    if (row.keys.length) return [row.keys[0]];
+    const key = row.keys.find(value => value !== "document-locator");
+    if (key) return [key];
     index = row.parent;
   }
   return [];
@@ -49,7 +50,8 @@ function showMatches() {
     status.push(pane.report.label + " · " + (fields.size ? [...fields].join(", ") : "no corresponding field"));
   }
   const key = activeKeys[0];
-  const label = key === "input-hash" ? "Input artifact hash"
+  const label = key === "document-locator" ? "Evaluated document locator"
+    : key === "input-hash" ? "Input artifact hash"
     : key === "reported-source-hash" ? "Hash of the reported source representation"
     : key === "primary-outcome-code" ? "Primary validation outcome code"
     : key === "locations" ? "Supplied object locations"
@@ -97,7 +99,9 @@ function render() {
           .find(key => row.keyAttributes[key] === attribute);
         const identifierKey = event.detail === 0 && row.keys.find(key => key.startsWith("rule-id:"));
         const fieldKey = attributeKey || identifierKey;
-        activeKeys = fieldKey ? [fieldKey] : nearestKeys(report, line.entry);
+        activeKeys = fieldKey ? [fieldKey]
+          : attribute ? []
+          : row.keys.length ? [row.keys[0]] : nearestKeys(report, row.parent);
         activeSide = tree.id;
         showMatches();
       });
