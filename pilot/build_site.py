@@ -61,6 +61,11 @@ def main():
     build_roundtrip_review(comparisons / "roundtrip-review.html", css)
     build_intake_page(comparisons / "batch-intake.html", css)
     (comparisons / "batch-openapi.html").write_text(render_openapi(), encoding="utf-8", newline="\n")
+    reader = (PILOT.parent / "docs" / "xvrl-reader.md").read_text(encoding="utf-8")
+    (comparisons / "xvrl-reader.html").write_text(
+        page("Independent XVRL reader", css, f'<main class="index"><article class="site-intro">{markdown.render(reader)}</article></main>'),
+        encoding="utf-8", newline="\n",
+    )
 
     source = (PILOT.parent / "docs" / "introduction.md").read_text(encoding="utf-8")
     overview, marker, _ = source.partition("\n<!-- pages-intro-end -->")

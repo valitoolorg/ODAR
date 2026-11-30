@@ -149,6 +149,10 @@ python -B pilot/verify_batch_openapi.py --jing /path/to/jing.jar --xvrl /path/to
 
 The contract test starts the prototype on loopback, compares JSON and YAML, executes the documented defaults and the three-document demo, and checks the declared headers, status codes and response schema against each HTTP response.
 
+## Independent XVRL reader
+
+The [reader test](../docs/xvrl-reader.md) records how XML Calabash renders the JSON Schema and KoSIT partial-run reports.
+
 ## Report profile version
 
 Every generated ODAR root `xvrl:report` or `xvrl:reports` carries `odar:profileVersion="0.10.0"` in the pilot namespace `urn:example:odar:xvrl-pilot:0.1`. The same qualified attribute appears in the JSON root's attribute list. The top-level JSON binding identifier describes the tree encoding. The profile version describes report semantics. Revision 0.2.0 introduces partial execution evidence and replaces the producer-specific names formerly used in three comparison fixtures. Revision 0.3.0 adds a common artifact hash and normalizes report evidence element names. Revision 0.4.0 consolidates identical hashes for the same artifact in the shared field and gives hashes of serialized source representations their own artifact reference. Revision 0.5.0 moves the primary validation outcome code into a named semantic field with an explicit code list. Revision 0.6.0 replaces generic evidence elements with the named properties in the [semantic catalogue](../docs/model.md#semantic-property-catalogue). Revision 0.7.0 stores equivalent source messages and rule IDs once, with explicit source-field positions for native restoration. Revision 0.8.0 uses a common elapsed measurement for validation timings with explicit scope, unit and source evidence. Revision 0.9.0 shares the typed PDF object path between individual occurrences and rule-level location groups, retaining origin, scope, failed evaluations and coverage. Revision 0.10.0 adds the versioned receiving-side batch decision. The reader still accepts the nine earlier profiles.

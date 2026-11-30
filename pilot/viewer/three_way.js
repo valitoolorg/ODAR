@@ -8,6 +8,7 @@ const modelLinks = document.querySelector("#model-links");
 let panes = [];
 let activeKeys = [];
 let activeSide;
+let parentScope = false;
 
 function addOptions(select, labels) {
   select.replaceChildren(...labels.map((label, index) => new Option(label, index)));
@@ -58,7 +59,8 @@ function showMatches() {
     : key === "failed-checks" ? "Failed check count"
     : key?.startsWith("rule-id:") ? "Rule identifier " + key.slice("rule-id:".length)
     : key ? key.slice(key.indexOf(":") + 1) : "";
-  selection.textContent = key ? label + " — " + status.join(" | ") : "No mapping for this entry.";
+  const scope = parentScope ? "Matched at parent scope · " : "";
+  selection.textContent = key ? scope + label + " — " + status.join(" | ") : "No mapping for this entry.";
   const terms = definitions[key?.split(":", 1)[0]] ?? [];
   modelLinks.replaceChildren(...terms.map(term => {
     const link = document.createElement("a");
@@ -102,6 +104,7 @@ function render() {
         activeKeys = fieldKey ? [fieldKey]
           : attribute ? []
           : row.keys.length ? [row.keys[0]] : nearestKeys(report, row.parent);
+        parentScope = activeKeys.length > 0 && !row.keys.includes(activeKeys[0]);
         activeSide = tree.id;
         showMatches();
       });
@@ -121,6 +124,7 @@ function selectCase() {
   rightPicker.selectedIndex = 1;
   activeKeys = [];
   activeSide = undefined;
+  parentScope = false;
   selection.textContent = "Select a marked XML entry.";
   modelLinks.hidden = true;
   modelLinks.replaceChildren();

@@ -13,7 +13,8 @@ ODAR is at the interoperability pilot stage. The pilot implements report profile
 
 - **Demonstrated in the pilot.** Defined a semantic catalogue with BG and BT identifiers and paired XVRL XML and ODAR JSON representations. The verifier checks scope, provenance, locations, decisions, optional foreign data and source preservation. The pilot exercises native reverse mappings and reports conditional projections and losses. [Semantic model](docs/model.md) · [Pilot verification](pilot/README.md#run-the-verification)
 - **Demonstrated in the pilot.** Compared common findings from different validators on the same documents and rendered them using one viewer. The batch API example carries `accept`, `reject` and `manual-review` in both bindings. [Shared report renderer](pilot/README.md#shared-report-renderer) · [Batch intake](pilot/README.md#batch-intake-decisions)
-- **Open.** Confirm interoperability with an independent XVRL reader, especially how it presents incomplete scope. Test a focused alternative mapping against the same cases where XVRL is uncertain, document the trade-offs, and then settle the normative binding and extension rules. [Selection criteria](docs/interoperability.md#pilot-and-decision-criteria)
+- **Demonstrated in one reader.** XML Calabash's XVRL text formatter displays reported findings and locations. Its output omits skipped execution, skip reasons and the partial digest. [Reader test](docs/xvrl-reader.md)
+- **Open.** Decide how to surface incomplete execution to core XVRL readers and verify that behavior with another reader. Test a focused alternative mapping against the same cases where XVRL is uncertain, document the trade-offs, and then settle the normative binding and extension rules. [Selection criteria](docs/interoperability.md#pilot-and-decision-criteria)
 
 ## 3. Publish and stabilize the draft
 
