@@ -1,6 +1,7 @@
 """Build the same static ODAR site for private and public Git Pages."""
 
 import argparse
+from base64 import b64encode
 from pathlib import Path
 import re
 import subprocess
@@ -13,8 +14,10 @@ from build_kosit_projection_page import build_kosit_projection_page
 from build_mapping_pages import build_mapping_pages
 from build_projection_page import build_projection_page
 from build_roundtrip_review import build_roundtrip_review
+from json_schema_report import json_schema_report
 from openapi_ui import render_openapi
 from render_demo import build_render_demo
+from xvrl_coverage_display import display_report
 
 
 def site_markdown():
@@ -62,8 +65,18 @@ def main():
     build_intake_page(comparisons / "batch-intake.html", css)
     (comparisons / "batch-openapi.html").write_text(render_openapi(), encoding="utf-8", newline="\n")
     reader = (PILOT.parent / "docs" / "xvrl-reader.md").read_text(encoding="utf-8")
+    report = json_schema_report((PILOT / "fixtures" / "json-schema/json-schema-partial.json").read_bytes())
+    downloads = []
+    for filename, label, info in (
+        ("coverage-summary.xml", "Download XVRL with coverage summary", False),
+        ("coverage-formatter.xml", "Download XVRL with separate info notice", True),
+    ):
+        data = b64encode(display_report(report, info_notice=info)).decode("ascii")
+        downloads.append(f'<li><a download="{filename}" href="data:application/xml;base64,{data}">{label}</a></li>')
+    controls = '<h2>Try the presentation exports</h2><ul>' + "".join(downloads) + "</ul>"
+    reader_body = f'<main class="index"><article class="site-intro">{markdown.render(reader)}{controls}</article></main>'
     (comparisons / "xvrl-reader.html").write_text(
-        page("Independent XVRL reader", css, f'<main class="index"><article class="site-intro">{markdown.render(reader)}</article></main>'),
+        page("Independent XVRL reader", css, reader_body),
         encoding="utf-8", newline="\n",
     )
 

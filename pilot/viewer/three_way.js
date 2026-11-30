@@ -8,6 +8,8 @@ const modelLinks = document.querySelector("#model-links");
 let panes = [];
 let activeKeys = [];
 let activeSide;
+let activeReport;
+let activeIndex = null;
 let parentScope = false;
 
 function addOptions(select, labels) {
@@ -33,16 +35,21 @@ function showMatches() {
       const row = pane.report.rows[Number(button.dataset.index)];
       const key = row.keys.find(value => activeKeys.includes(value));
       const attribute = row.keyAttributes?.[key];
-      button.classList.toggle("matched", Boolean(key) && !attribute);
+      const selected = pane.report === activeReport && pane.tree.id === activeSide
+        && Number(button.dataset.index) === activeIndex;
+      const reportOnly = !activeKeys.length && activeIndex !== null
+        && pane.tree.id === "odar" && row.parent === null;
+      button.classList.toggle("selected", selected);
+      button.classList.toggle("matched", (Boolean(key) && !attribute) || reportOnly);
       button.classList.toggle("matched-attribute-row", Boolean(attribute));
-      button.setAttribute("aria-pressed", String(Boolean(key)));
+      button.setAttribute("aria-pressed", String(selected || Boolean(key) || reportOnly));
       for (const token of button.querySelectorAll("[data-xml-attribute]")) {
         token.classList.toggle("matched-field", token.dataset.xmlAttribute === attribute);
       }
       if (key) {
         fields.add(attribute ? row.name + "/@" + attribute : row.name);
-        first ??= button;
       }
+      if (key || reportOnly) first ??= button;
     }
     if (first && pane.tree.id !== activeSide) {
       pane.tree.scrollTop += first.getBoundingClientRect().top - pane.tree.getBoundingClientRect().top -
@@ -60,7 +67,8 @@ function showMatches() {
     : key?.startsWith("rule-id:") ? "Rule identifier " + key.slice("rule-id:".length)
     : key ? key.slice(key.indexOf(":") + 1) : "";
   const scope = parentScope ? "Matched at parent scope · " : "";
-  selection.textContent = key ? scope + label + " — " + status.join(" | ") : "No mapping for this entry.";
+  selection.textContent = key ? scope + label + " — " + status.join(" | ")
+    : "Related ODAR report highlighted. No corresponding field in the shared comparison.";
   const terms = definitions[key?.split(":", 1)[0]] ?? [];
   modelLinks.replaceChildren(...terms.map(term => {
     const link = document.createElement("a");
@@ -101,11 +109,13 @@ function render() {
           .find(key => row.keyAttributes[key] === attribute);
         const identifierKey = event.detail === 0 && row.keys.find(key => key.startsWith("rule-id:"));
         const fieldKey = attributeKey || identifierKey;
-        activeKeys = fieldKey ? [fieldKey]
-          : attribute ? []
-          : row.keys.length ? [row.keys[0]] : nearestKeys(report, row.parent);
-        parentScope = activeKeys.length > 0 && !row.keys.includes(activeKeys[0]);
+        const elementKey = attribute ? row.keys.find(key => key !== "document-locator") : row.keys[0];
+        activeKeys = fieldKey || elementKey ? [fieldKey || elementKey] : nearestKeys(report, row.parent);
+        parentScope = activeKeys.length > 0 && ((!attributeKey && Boolean(attribute))
+          || !row.keys.includes(activeKeys[0]));
         activeSide = tree.id;
+        activeReport = report;
+        activeIndex = line.entry;
         showMatches();
       });
       fragment.append(element);
@@ -114,7 +124,7 @@ function render() {
     tree.scrollTop = 0;
     tree.scrollLeft = 0;
   }
-  if (activeKeys.length) showMatches();
+  if (activeIndex !== null) showMatches();
 }
 
 function selectCase() {
@@ -124,6 +134,8 @@ function selectCase() {
   rightPicker.selectedIndex = 1;
   activeKeys = [];
   activeSide = undefined;
+  activeReport = undefined;
+  activeIndex = null;
   parentScope = false;
   selection.textContent = "Select a marked XML entry.";
   modelLinks.hidden = true;

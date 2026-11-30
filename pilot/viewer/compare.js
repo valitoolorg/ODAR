@@ -26,7 +26,7 @@ function rowButton(side, line) {
   highlightXml(code, line.xml);
   button.append(code);
   entries[side][index].push(button);
-  button.addEventListener("click", () => selectEntry(side, index));
+  button.addEventListener("click", event => selectEntry(side, index, event.target.dataset.xmlAttribute));
   return button;
 }
 
@@ -76,6 +76,7 @@ function showNotes(side, clicked) {
 
 function clearSelection() {
   for (const tree of Object.values(trees)) {
+    for (const token of tree.querySelectorAll(".matched-field")) token.classList.remove("matched-field");
     for (const row of tree.querySelectorAll(".selected, .matched")) {
       row.classList.remove("selected", "matched");
       row.setAttribute("aria-pressed", "false");
@@ -84,7 +85,7 @@ function clearSelection() {
   matches.replaceChildren();
 }
 
-function selectEntry(side, index) {
+function selectEntry(side, index, attribute) {
   clearSelection();
   const target = side === "source" ? "odar" : "source";
   const clicked = activeCase[side][index];
@@ -103,12 +104,20 @@ function selectEntry(side, index) {
     return;
   }
   const kind = mapped === clicked ? "Mapped" : "Matched at parent scope";
-  const count = mapped.links.length;
+  const targets = side === "odar" && mapped === clicked
+    ? mapped.attributeSources?.[attribute] ?? mapped.links
+    : mapped.links;
+  const count = targets.length;
   selection.textContent = `${kind} · ${clicked.path} · ${count} ${count === 1 ? "entry" : "entries"} in the ${labels[target]}`;
-  for (const targetIndex of mapped.links) {
+  for (const targetIndex of targets) {
     const [match] = entries[target][targetIndex];
     for (const line of entries[target][targetIndex]) {
       line.classList.add("matched");
+      line.setAttribute("aria-pressed", "true");
+      const field = mapped === clicked && mapped.targetAttributes?.[targetIndex];
+      for (const token of line.querySelectorAll("[data-xml-attribute]")) {
+        if (token.dataset.xmlAttribute === field) token.classList.add("matched-field");
+      }
     }
     if (count > 1) {
       const link = document.createElement("button");
@@ -121,7 +130,7 @@ function selectEntry(side, index) {
       matches.append(link);
     }
   }
-  entries[target][mapped.links[0]][0].scrollIntoView({ block: "nearest" });
+  entries[target][targets[0]][0].scrollIntoView({ block: "nearest", inline: "nearest" });
 }
 
 function renderCase(index) {

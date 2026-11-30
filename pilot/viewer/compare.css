@@ -146,6 +146,7 @@ h2 small { color: #4d6070; font-weight: 400; margin-left: .3rem; }
 .entry:hover { background: #eef4f8; }
 .entry.selected { background: var(--accent-soft); border-left-color: var(--accent); }
 .entry.matched { background: var(--match); border-left-color: #916514; }
+.entry .matched-field { background: #ffe29d; border-radius: .18rem; font-weight: 700; }
 .entry code { color: #263547; font: inherit; white-space: pre-wrap; }
 .xml-tag { color: #005b91; font-weight: 650; }
 .xml-namespace { color: #63449c; }

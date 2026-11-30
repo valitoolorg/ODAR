@@ -216,7 +216,7 @@ def build_three_way(output, css, terms):
 <nav aria-label="Related pages"><a href="index.html">All comparisons</a><a href="model.html">Semantic data model</a></nav>
 <header class="intro"><div><h1>Compare two validators through ODAR</h1>
 <p>Choose two native formats for the same document. Select a rule identifier, attribute or another marked XML entry to see the corresponding field in each format.</p>
-<p>The middle column shows a shared ODAR view of the selected rules. The native columns show technical excerpts where needed. Matches use evidence in the selected reports. The viewer labels parent-scope matches and reports when a selected entry has no mapping.</p></div>
+<p>The middle column shows a shared ODAR view of the selected rules. The native columns show technical excerpts where needed. Matches use evidence in the selected reports. The viewer labels broader matches and highlights the related ODAR report when the shared view has no corresponding field.</p></div>
 <label>Document <select id="case"></select></label></header>
 <p id="selection" class="selection" role="status">Select a highlighted mapping entry.</p>
 <p id="model-links" class="model-links" hidden></p>

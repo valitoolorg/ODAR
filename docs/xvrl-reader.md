@@ -9,6 +9,21 @@ The XML Calabash 3.0.47 XVRL text formatter was run unmodified with Saxon-HE 12.
 
 A reader can display the core XVRL findings from these ODAR reports. A receiving application needs the execution records or a coverage-aware presentation to distinguish a skipped check from a completed check without findings. Preserve the aggregate digest and the individual check states for automated decisions.
 
+## Optional coverage display export
+
+The presentation export adds a standard XVRL metadata summary for a partial report. With `--info-notice`, it also produces a separate informational detection named `ODAR-COVERAGE-INCOMPLETE`. XML Calabash renders this separate notice, including skipped checks and execution errors. Its formatter omits the metadata summary. Readers may filter informational detections.
+
+The exported copy retains the original findings, structured execution states and partial digest. The optional notice adds one informational detection. Use the canonical report for exchange and automated assessment. A complete report is returned unchanged by the exporter.
+
+```sh
+python -B pilot/xvrl_coverage_display.py partial.xml coverage-summary.xml
+python -B pilot/xvrl_coverage_display.py partial.xml coverage-formatter.xml --info-notice
+```
+
+## Suggested behavior for XVRL readers
+
+Show `digest/@valid="partial"` as incomplete validation coverage and display `metadata/summary` alongside findings. Core readers can do both without understanding ODAR extensions. A visible coverage label helps readers distinguish an incomplete run from a completed run with the same findings.
+
 ## Captured output
 
 ### JSON Schema partial run

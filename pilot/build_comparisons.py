@@ -107,6 +107,19 @@ def flatten(report, wire_xml):
     return rows, indexes, lines
 
 
+FIELD_ATTRIBUTES = {
+    "fileName": ("xvrl:document", "href"),
+    "systemID": ("xvrl:document", "href"),
+    "errorCode": ("xvrl:detection", "code"),
+    "errorID": ("xvrl:detection", "code"),
+    "errorType": ("xvrl:detection", "severity"),
+    "errorLevel": ("xvrl:detection", "severity"),
+    "lineNumber": ("xvrl:location", "line"),
+    "columnNumber": ("xvrl:location", "column"),
+    "path": ("odar:objectLocation", "path"),
+}
+
+
 def fixture_data(producer, stem, title):
     fixtures = PILOT / "fixtures"
     if stem == "kosit-partial-cvr":
@@ -137,6 +150,12 @@ def fixture_data(producer, stem, title):
             right_id = right_ids[target]
             left[left_id]["links"].append(right_id)
             right[right_id]["links"].append(left_id)
+            target_name, attr = FIELD_ATTRIBUTES.get(
+                display_name(source.tag).rsplit(":", 1)[-1], (None, None),
+            )
+            if display_name(target.tag) == target_name and attr in target.attrib:
+                left[left_id].setdefault("targetAttributes", {})[right_id] = attr
+                right[right_id].setdefault("attributeSources", {}).setdefault(attr, []).append(left_id)
             if source in annotations:
                 concepts = right[right_id].setdefault("notes", [])
                 concepts.extend(key for key in annotations[source] if key not in concepts)
