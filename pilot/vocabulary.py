@@ -69,7 +69,7 @@ LOCATION_NAMES = names("additionalContext:objectLocationContext originalErrormes
 CHECK_EVIDENCE_NAMES = names("""
     info:checkEvidence version:documentGeneration profile:checkedProfileIdentifier
     validator:checkExecutionEngine rules:ruleCounts fired:firedRuleCount failed:failedRuleCount
-    duration:validationDuration signature:signatureResult
+    duration:validationDuration signature:pdfGenerationToolHint
 """)
 SUMMARY_NAMES = names("code:producerRuleIdentifier severity:producerSeverityCode message:producerFindingMessage location:reportedLocation")
 

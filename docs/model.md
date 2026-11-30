@@ -278,7 +278,8 @@ The table covers the current ODAR extension vocabulary and the XVRL fields used 
 | <a id="bt-odar-176"></a>BT-ODAR-176 | 6 | 0..1 | Checked profile identifier | Profile against which the check was run. | — | Identifier | `odar:checkedProfileIdentifier` |
 | <a id="bg-odar-35"></a>**BG-ODAR-35** | 6 | 0..1 | **Check execution engine** | Identifies the engine that executed the check. | — | Group | `odar:checkExecutionEngine` |
 | <a id="bt-odar-177"></a>BT-ODAR-177 | 7 | 0..1 | Check execution engine version | Version of the reported check execution engine. | — | Identifier | `odar:checkExecutionEngine/@version` |
-| <a id="bt-odar-178"></a>BT-ODAR-178 | 6 | 0..1 | Signature result | Producer-reported signature information or result. | — | Text | `odar:signatureResult` |
+| <a id="bt-odar-178"></a>BT-ODAR-178 | 6 | 0..1 | Signature result | Producer-reported information about a digital signature or the outcome of checking it. | — | Text | `odar:signatureResult` |
+| <a id="bt-odar-275"></a>BT-ODAR-275 | 6 | 0..1 | PDF generation tool hint | A heuristic label for the tool that may have generated the PDF. | Preserve the reported label, including explicit unknown values. The hint supplies no evidence about digital signatures. | Text | `odar:pdfGenerationToolHint` |
 | <a id="bg-odar-36"></a>**BG-ODAR-36** | 6 | 0..1 | **Rule counts** | Groups producer-reported trigger and failure counts. | — | Group | `odar:ruleCounts` |
 | <a id="bt-odar-179"></a>BT-ODAR-179 | 7 | 0..1 | Fired rule count | Number of rules reported as fired. | — | Non-negative integer | `odar:firedRuleCount` |
 | <a id="bt-odar-180"></a>BT-ODAR-180 | 7 | 0..1 | Failed rule count | Number of rules reported as failed. | — | Non-negative integer | `odar:failedRuleCount` |

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<validation filename="invalidPDF.pdf" datetime="2026-11-30 10:47:02">
+  <pdf>
+    <report>
+      <buildInformation>
+        <releaseDetails id="validation-model-jakarta" version="1.30.4" buildDate="2026-11-09T13:32:00+01:00"/>
+        <releaseDetails id="core-jakarta" version="1.30.4" buildDate="2026-11-09T13:10:00+01:00"/>
+      </buildInformation>
+      <jobs>
+        <job>
+          <item size="1500988">
+            <name>invalidPDF.pdf</name>
+          </item>
+          <validationReport jobEndStatus="normal" profileName="PDF/A-3u validation profile" statement="PDF file is not compliant with Validation Profile requirements." isCompliant="false">
+            <details passedRules="147" failedRules="1" passedChecks="689" failedChecks="5">
+              <rule specification="ISO 19005-3:2012" clause="6.2.4.3" testNumber="2" status="failed" failedChecks="5">
+                <description>DeviceRGB shall only be used if a device independent DefaultRGB colour space has been set when the DeviceRGB colour space is used, or if the file has a PDF/A OutputIntent that contains an RGB destination profile</description>
+                <object>PDDeviceRGB</object>
+                <test>gOutputCS != null &amp;&amp; gOutputCS == "RGB "</test>
+                <check status="failed">
+                  <context>root/document[0]/pages[0](8 0 obj PDPage)/contentStream[0](19 0 obj PDContentStream)/operators[5]/xObject[0](34 0 obj PDXImage)/imageCS[0]</context>
+                  <errorMessage>DeviceRGB colour space is used without RGB output intent profile</errorMessage>
+                </check>
+                <check status="failed">
+                  <context>root/document[0]/pages[1](9 0 obj PDPage)/contentStream[0](22 0 obj PDContentStream)/operators[5]/xObject[0](35 0 obj PDXImage)/imageCS[0]</context>
+                  <errorMessage>DeviceRGB colour space is used without RGB output intent profile</errorMessage>
+                </check>
+                <check status="failed">
+                  <context>root/document[0]/pages[2](10 0 obj PDPage)/contentStream[0](25 0 obj PDContentStream)/operators[5]/xObject[0](36 0 obj PDXImage)/imageCS[0]</context>
+                  <errorMessage>DeviceRGB colour space is used without RGB output intent profile</errorMessage>
+                </check>
+                <check status="failed">
+                  <context>root/document[0]/pages[3](11 0 obj PDPage)/contentStream[0](28 0 obj PDContentStream)/operators[5]/xObject[0](37 0 obj PDXImage)/imageCS[0]</context>
+                  <errorMessage>DeviceRGB colour space is used without RGB output intent profile</errorMessage>
+                </check>
+                <check status="failed">
+                  <context>root/document[0]/pages[4](12 0 obj PDPage)/contentStream[0](31 0 obj PDContentStream)/operators[5]/xObject[0](38 0 obj PDXImage)/imageCS[0]</context>
+                  <errorMessage>DeviceRGB colour space is used without RGB output intent profile</errorMessage>
+                </check>
+              </rule>
+            </details>
+          </validationReport>
+          <duration start="1796032031266" finish="1796032032407">00:00:01.141</duration>
+        </job>
+      </jobs>
+      <batchSummary totalJobs="1" failedToParse="0" encrypted="0" outOfMemory="0" veraExceptions="0">
+        <validationReports compliant="0" nonCompliant="1" failedJobs="0">1</validationReports>
+        <featureReports failedJobs="0">0</featureReports>
+        <repairReports failedJobs="0">0</repairReports>
+        <duration start="1796032032506" finish="1796032032509">00:00:00.003</duration>
+      </batchSummary>
+    </report>
+    <info>
+      <signature>Mustang</signature>
+      <duration unit="ms">9899</duration>
+    </info>
+    <summary status="invalid"/>
+  </pdf>
+  <xml>
+    <info>
+      <version>2</version>
+      <profile>urn:cen.eu:en16931:2017</profile>
+      <validator version="2.26.1-SNAPSHOT"/>
+      <rules>
+        <fired>40</fired>
+        <failed>10</failed>
+      </rules>
+      <duration unit="ms">2948</duration>
+    </info>
+    <messages>
+      <warning type="4" location="/*:CrossIndustryInvoice[namespace-uri()='urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100'][1]/*:SupplyChainTradeTransaction[namespace-uri()='urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100'][1]/*:IncludedSupplyChainTradeLineItem[namespace-uri()='urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100'][1]/*:SpecifiedTradeProduct[namespace-uri()='urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100'][1]/*:Description[namespace-uri()='urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100'][1]" criterion="false">[PEPPOL-EN16931-R008]-Document MUST not contain empty elements. (still status warning) [ID PEPPOL-EN16931-R008] from /xslt/ZF_250/FACTUR-X_EN16931.xslt)</warning>
+      <warning type="4" location="/*:CrossIndustryInvoice[namespace-uri()='urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100'][1]/*:SupplyChainTradeTransaction[namespace-uri()='urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100'][1]/*:IncludedSupplyChainTradeLineItem[namespace-uri()='urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100'][2]/*:SpecifiedTradeProduct[namespace-uri()='urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100'][1]/*:Description[namespace-uri()='urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100'][1]" criterion="false">[PEPPOL-EN16931-R008]-Document MUST not contain empty elements. (still status warning) [ID PEPPOL-EN16931-R008] from /xslt/ZF_250/FACTUR-X_EN16931.xslt)</warning>
+      <warning type="4" location="/*:CrossIndustryInvoice[namespace-uri()='urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100'][1]/*:SupplyChainTradeTransaction[namespace-uri()='urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100'][1]/*:IncludedSupplyChainTradeLineItem[namespace-uri()='urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100'][3]/*:SpecifiedTradeProduct[namespace-uri()='urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100'][1]/*:Description[namespace-uri()='urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100'][1]" criterion="false">[PEPPOL-EN16931-R008]-Document MUST not contain empty elements. (still status warning) [ID PEPPOL-EN16931-R008] from /xslt/ZF_250/FACTUR-X_EN16931.xslt)</warning>
+      <notice type="27" location="/Q{urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100}CrossIndustryInvoice[1]/Q{urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100}ExchangedDocumentContext[1]" criterion="ram:BusinessProcessSpecifiedDocumentContextParameter/ram:ID">[PEPPOL-EN16931-R001]-Business process MUST be provided. [ID PEPPOL-EN16931-R001] from /xslt/XR_30/XRechnung-CII-validation.xsl)</notice>
+      <notice type="27" location="/Q{urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100}CrossIndustryInvoice[1]/Q{urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100}SupplyChainTradeTransaction[1]/Q{urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100}ApplicableHeaderTradeAgreement[1]/Q{urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100}SellerTradeParty[1]" criterion="ram:URIUniversalCommunication/ram:URIID">[PEPPOL-EN16931-R020]-Seller electronic address MUST be provided [ID PEPPOL-EN16931-R020] from /xslt/XR_30/XRechnung-CII-validation.xsl)</notice>
+      <notice type="27" location="/Q{urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100}CrossIndustryInvoice[1]/Q{urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100}SupplyChainTradeTransaction[1]/Q{urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100}ApplicableHeaderTradeAgreement[1]/Q{urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100}BuyerTradeParty[1]" criterion="ram:URIUniversalCommunication/ram:URIID">[PEPPOL-EN16931-R010]-Buyer electronic address MUST be provided [ID PEPPOL-EN16931-R010] from /xslt/XR_30/XRechnung-CII-validation.xsl)</notice>
+      <notice type="27" location="/Q{urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100}CrossIndustryInvoice[1]/Q{urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100}SupplyChainTradeTransaction[1]/Q{urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100}IncludedSupplyChainTradeLineItem[1]/Q{urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100}SpecifiedTradeProduct[1]/Q{urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100}Description[1]" criterion="false()">[PEPPOL-EN16931-R008]-Document MUST not contain empty elements. [ID PEPPOL-EN16931-R008] from /xslt/XR_30/XRechnung-CII-validation.xsl)</notice>
+      <notice type="27" location="/Q{urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100}CrossIndustryInvoice[1]/Q{urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100}SupplyChainTradeTransaction[1]/Q{urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100}IncludedSupplyChainTradeLineItem[2]/Q{urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100}SpecifiedTradeProduct[1]/Q{urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100}Description[1]" criterion="false()">[PEPPOL-EN16931-R008]-Document MUST not contain empty elements. [ID PEPPOL-EN16931-R008] from /xslt/XR_30/XRechnung-CII-validation.xsl)</notice>
+      <notice type="27" location="/Q{urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100}CrossIndustryInvoice[1]/Q{urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100}SupplyChainTradeTransaction[1]/Q{urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100}IncludedSupplyChainTradeLineItem[3]/Q{urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100}SpecifiedTradeProduct[1]/Q{urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100}Description[1]" criterion="false()">[PEPPOL-EN16931-R008]-Document MUST not contain empty elements. [ID PEPPOL-EN16931-R008] from /xslt/XR_30/XRechnung-CII-validation.xsl)</notice>
+      <notice type="27" location="/Q{urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100}CrossIndustryInvoice[1]/Q{urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100}ExchangedDocumentContext[1]" criterion="ram:GuidelineSpecifiedDocumentContextParameter/ram:ID = $XR-CIUS-ID or                     ram:GuidelineSpecifiedDocumentContextParameter/ram:ID = $XR-EXTENSION-ID or                     ram:GuidelineSpecifiedDocumentContextParameter/ram:ID = $XR-CVD-ID">[BR-DE-21] Das Element "Specification identifier" (BT-24) soll syntaktisch der Kennung des Standards XRechnung entsprechen. [ID BR-DE-21] from /xslt/XR_30/XRechnung-CII-validation.xsl)</notice>
+    </messages>
+    <summary status="valid"/>
+  </xml>
+  <messages></messages>
+  <summary status="valid"/>
+</validation>

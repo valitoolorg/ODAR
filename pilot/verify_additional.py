@@ -1,7 +1,9 @@
 """Check the added producer mappings against their source reports."""
 
 import base64
+from collections import Counter
 import hashlib
+import json
 from xml.etree import ElementTree as ET
 
 from adapters import ODAR, XML, XVRL, qualified
@@ -9,6 +11,8 @@ from binding import from_xml
 from finding_evidence import source_finding
 from layered import json_as_native, layered, run_validity
 from mustang import mustang
+from native_roundtrip import mustang_native
+from render_matrix import summary_report
 from validation_duration import DURATION, native_duration
 from vocabulary import CHECK_EVIDENCE_NAMES, LAYERED_NAMES
 
@@ -145,9 +149,17 @@ def verify_phorm(source, profile, case):
                native.findtext("result/item/exception/stackTrace"), "Diagnostic stack text changed")
 
 
+def verify_mustang_pdf_tool_hint(native, root):
+    hint_path = ".//o:checkScope[@name='pdf']/o:checkEvidence/o:pdfGenerationToolHint"
+    expected = native.findtext("pdf/info/signature")
+    expect(root.findtext(hint_path, namespaces=NS) == expected, "Mustang PDF generation tool hint changed")
+    expect(root.find(".//o:signatureResult", NS) is None, "Mustang PDF generator hint became a signature result")
+
+
 def verify_mustang(source, profile, case):
     native = ET.fromstring(source)
     root = ET.fromstring(profile)
+    verify_mustang_pdf_tool_hint(native, root)
     expect(all("mustang" not in node.tag.rsplit("}", 1)[-1].casefold() for node in root.iter()),
            "Producer names belong in metadata values, never in report element names")
     run = root.find(".//o:runEvidence", NS)
@@ -197,6 +209,11 @@ def verify_mustang(source, profile, case):
                "Mustang aggregate claim was conflated with failed carrier")
         expect((validity(scopes["pdf"]), validity(scopes["xml"])) == ("false", "true"),
                "Hybrid scoped conformance changed")
+        legacy = scopes["pdf"].find(".//o:pdfGenerationToolHint", NS)
+        legacy.tag = qualified(ODAR, "signatureResult")
+        restored = ET.fromstring(mustang_native(ET.tostring(root)))
+        expect(restored.findtext("pdf/info/signature") == native.findtext("pdf/info/signature"),
+               "Legacy ODAR generator hint could not be exported to Mustang XML")
     elif case == "xml":
         expect(validity(root) == "true" and set(scopes) == {"xml"},
                "Standalone XML should have no inferred carrier result")
@@ -205,6 +222,65 @@ def verify_mustang(source, profile, case):
                and run.get("payloadCoverage") == "no-xml-section", "Unreported payload coverage changed")
         expect(scopes["run"].findtext("x:detection/x:message", namespaces=NS) ==
                "XML could not be extracted", "Mustang extraction diagnostic lost")
+
+
+def verify_mustang_embedded_mrr(source, profile, case):
+    native = ET.fromstring(source)
+    root = ET.fromstring(profile)
+    verify_mustang_pdf_tool_hint(native, root)
+    expect(case["document"] == native.get("filename")
+           and case["sha256"] == "30b44b5ba1a0b38b8871c9bde2154bb3bdebc7b4a6f43d4579a5d46bf5634957",
+           "The Phorm comparison uses a different input PDF")
+    scopes = {report.find(".//o:checkScope", NS).get("name"): report
+              for report in root.findall("x:report", NS)}
+    for scope, status, digest in (("pdf", "invalid", "false"), ("xml", "valid", "true")):
+        expect(scopes[scope].find(".//o:checkScope", NS).get("sourceStatus") == status
+               and validity(scopes[scope]) == digest, f"Mustang {scope} status changed")
+    expect(root.find(".//o:runEvidence", NS).get("sourceStatus") == "valid"
+           and validity(root) == "false", "Mustang root assertion or derived digest changed")
+
+    pdf = scopes["pdf"]
+    validator = pdf.find("x:metadata/x:validator", NS)
+    expect(validator.attrib == {"name": "veraPDF", "version": "1.30.4"}, "Embedded veraPDF version changed")
+    target = pdf.find(".//o:conformanceTarget", NS)
+    expect(target.get("documentRef") == "input" and target.get("isCompliant") == "false",
+           "Embedded veraPDF target changed")
+    rule, = target.findall("o:ruleResults/o:rule", NS)
+    shared_code = "ISO 19005-3:2012:6.2.4.3:2"
+    phorm_code = "VERAPDF-6.2.4.3-2"
+    rule_fields = ("specification", "clause", "testNumber")
+    expect(":".join(rule.get(field) for field in rule_fields) == shared_code
+           and rule.get("failedChecks") == "5", "Embedded veraPDF rule identity or failure count changed")
+    raw_paths = [node.text for node in native.findall("pdf/report/jobs/job/validationReport/details/rule/check/context")]
+    expect(len(raw_paths) == len(set(raw_paths)) == 5, "Expected five distinct native PDF object paths")
+
+    mustang_findings = []
+    for detection in pdf.findall("x:detection", NS):
+        check = detection.find("x:supplemental/o:check", NS)
+        expect(check.get("ruleRef") == rule.get(qualified(XML, "id")) and check.get("documentRef") == "input",
+               "Embedded detection lost its rule or PDF artifact reference")
+        location, = detection.findall(".//o:objectLocation", NS)
+        mustang_findings.append({
+            "code": detection.get("code"), "severity": detection.get("severity"),
+            "message": detection.findtext("x:message", namespaces=NS), "location": location.get("path"),
+        })
+    mustang_run = {
+        "validator": "Mustang", "version": native.find("xml/info/validator").get("version"),
+        "findings": mustang_findings,
+    }
+    phorm_run, = [run for run in case["runs"] if run["validator"] == "phorm"]
+    for run, expected_code in ((mustang_run, shared_code), (phorm_run, phorm_code)):
+        expect({finding["code"] for finding in run["findings"]} == {expected_code},
+               f"Unexpected native rule code for {run['validator']}")
+        summary = ET.fromstring(summary_report(case, run, "pdf"))
+        detection, = summary.findall("x:detection", NS)
+        expect(detection.get("code") == shared_code, f"Incorrect shared PDF/A rule for {run['validator']}")
+        evidence = detection.findall("x:supplemental/o:findingEvidence", NS)
+        mapped_paths = [entry.findtext("o:reportedLocation", namespaces=NS) for entry in evidence]
+        expect(Counter(mapped_paths) == Counter(raw_paths), f"PDF object paths differ for {run['validator']}")
+        if run is phorm_run:
+            expect(all(entry.findtext("o:producerRuleIdentifier", namespaces=NS) == phorm_code
+                       for entry in evidence), "Phorm source rule alias was lost")
 
 
 def verify_additional(fixtures, output, write_pair):
@@ -229,4 +305,11 @@ def verify_additional(fixtures, output, write_pair):
         check(source, rebuilt)
         names.append(name)
         print(f"{name}: XML/JSON match, source assertions verified, digest={validity(ET.fromstring(rebuilt))}")
+    name = "mustang-hybrid-embedded-mrr"
+    source = (fixtures / f"{name}.xml").read_bytes()
+    rebuilt = write_pair(output, name, mustang(source))
+    matrix = fixtures / "shared-schematron" / "renderer-matrix.json"
+    verify_mustang_embedded_mrr(source, rebuilt, json.loads(matrix.read_bytes())["pdf"])
+    names.append(name)
+    print(f"{name}: separate statuses, one shared PDF/A rule and all five Phorm object paths verified")
     return names

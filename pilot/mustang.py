@@ -1,10 +1,10 @@
-"""Map the scoped and aggregate results of Mustang 2.26.0 XML."""
+"""Map the scoped and aggregate results of Mustang validation XML."""
 
 from xml.etree import ElementTree as ET
 
 from validation_duration import record_duration
 from vocabulary import CHECK_EVIDENCE_NAMES
-from adapters import XML, XVRL, check_children, od, qualified, report_bytes, source_tree, xv
+from adapters import XML, XVRL, add_verapdf_mrr, check_children, od, qualified, report_bytes, source_tree, xv
 from rule_catalog import (BUYER_REFERENCE, BUYER_REFERENCE_LABEL, BUYER_REFERENCE_TEST,
                           BUYER_REFERENCE_XPATH, XRECHNUNG_PROFILE)
 
@@ -70,10 +70,17 @@ def scope_report(root, native, name, references):
     if native.find("messages") is not None:
         scope.set("hasMessagesElement", "true")
     add_info(scope, native.find("info"))
-    if name == "pdf" and native.text and native.text.strip():
-        od(scope, "embeddedReport", {"representation": "producer-text"}, native.text.strip())
+    validity = SCOPED_DIGEST[status]
+    if name == "pdf":
+        embedded = native.find("report")
+        if embedded is not None:
+            verapdf_validity, _ = add_verapdf_mrr(root, metadata, embedded, document_ref=references)
+            if verapdf_validity == "false":
+                validity = "false"
+        elif native.text and native.text.strip():
+            od(scope, "embeddedReport", {"representation": "producer-text"}, native.text.strip())
     add_findings(root, native.find("messages"), name, native.findtext("info/profile"))
-    return status
+    return validity
 
 
 def mustang(source):
@@ -99,16 +106,19 @@ def mustang(source):
             od(supplemental, "artifact", {qualified(XML, "id"): "payload",
                                          "parentRef": "input", "role": "embedded-xml"})
 
-    statuses = []
+    scope_validities = []
     for name, section in (("pdf", pdf), ("xml", xml)):
         if section is None:
             continue
-        check_children(section, {"info", "messages", "summary"})
+        allowed = {"info", "messages", "summary"}
+        if name == "pdf":
+            allowed.add("report")
+        check_children(section, allowed)
         report = xv(root, "report")
         references = "payload" if name == "xml" and pdf is not None else "input"
-        status = scope_report(report, section, name, references)
-        statuses.append(status)
-        xv(report, "digest", {"valid": SCOPED_DIGEST[status]})
+        validity = scope_report(report, section, name, references)
+        scope_validities.append(validity)
+        xv(report, "digest", {"valid": validity})
     if native.find("messages") is not None:
         report = xv(root, "report")
         scope_report(report, native, "run", "input")
@@ -117,9 +127,9 @@ def mustang(source):
 
     if pdf is not None and xml is None:
         validity = "partial"
-    elif "invalid" in statuses:
+    elif "false" in scope_validities:
         validity = "false"
-    elif statuses and run.get("sourceStatus") == "valid":
+    elif scope_validities and run.get("sourceStatus") == "valid":
         validity = "true"
     else:
         validity = "undetermined"

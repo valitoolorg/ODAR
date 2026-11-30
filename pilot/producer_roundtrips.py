@@ -46,7 +46,7 @@ CASES = (
     Case("phive-xsd", "phive", "json", load_phive_json, phive_json),
     *(Case(name, "phorm", "xml", load_phorm, layered_native) for name in ("phorm-envelope", "phorm-interrupted", "three-way/phorm-pdf")),
     *(Case(name, "Mustang", "xml", mustang, mustang_native)
-      for name in ("mustang-hybrid", "mustang-xml", "mustang-unavailable-payload")),
+      for name in ("mustang-hybrid", "mustang-hybrid-embedded-mrr", "mustang-xml", "mustang-unavailable-payload")),
     Case("verapdf-archival", "veraPDF", "xml", verapdf, verapdf_native),
     *(Case(f"json-schema/{name}", "JSON Schema pilot envelope", "json", json_schema_report, json_schema_native)
       for name in ("json-schema-completed", "json-schema-partial")),
