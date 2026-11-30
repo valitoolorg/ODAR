@@ -123,7 +123,14 @@ def report_bytes(root):
 
 
 def verapdf(source):
-    native = source_tree(source)
+    root = ET.Element(qualified(XVRL, "report"))
+    metadata = xv(root, "metadata")
+    valid, findings = add_verapdf_mrr(root, metadata, source_tree(source))
+    xv(root, "digest", {"valid": valid, "error-count": str(findings)})
+    return report_bytes(root)
+
+
+def add_verapdf_mrr(report, metadata, native, document_ref=None):
     if native.tag != "report":
         raise ValueError("Expected a veraPDF MRR")
     check_children(native, {"buildInformation", "jobs", "batchSummary"})
@@ -140,20 +147,25 @@ def verapdf(source):
     if validation.get("jobEndStatus") != "normal" or valid not in {"true", "false"}:
         raise ValueError("The pilot expects a completed veraPDF validation job")
 
-    root = ET.Element(qualified(XVRL, "report"))
-    metadata = xv(root, "metadata")
     build = native.find("buildInformation")
     check_children(build, {"releaseDetails"})
-    app, = [entry for entry in build if entry.get("id") == "apps"]
-    xv(metadata, "validator", {"name": "veraPDF", "version": app.attrib["version"]})
-    xv(metadata, "document", {"href": filename, qualified(XML, "id"): "document-1"})
+    versions = {entry.get("id"): entry.get("version") for entry in build}
+    version = versions.get("apps") or versions.get("core-jakarta")
+    validator = xv(metadata, "validator", {"name": "veraPDF"})
+    if version:
+        validator.set("version", version)
+    document = {"href": filename}
+    if document_ref is None:
+        document_ref = "document-1"
+        document[qualified(XML, "id")] = document_ref
+    xv(metadata, "document", document)
     xv(metadata, "schema", {"language": "x-pdfa"}, validation.attrib["profileName"])
     detail = xv(metadata, "supplemental")
-    od(detail, "artifact", {**item.attrib, "ref": "document-1", "mediaType": "application/pdf"})
+    od(detail, "artifact", {**item.attrib, "ref": document_ref, "mediaType": "application/pdf"})
     builds = od(detail, "producerBuilds")
     for entry in build:
         od(builds, "build", entry.attrib)
-    target = od(detail, "conformanceTarget", {**validation.attrib, "documentRef": "document-1"})
+    target = od(detail, "conformanceTarget", {**validation.attrib, "documentRef": document_ref})
     for duration in job.findall("duration"):
         check_children(duration, set())
         record_duration(target, duration, "target", "elapsed-clock")
@@ -183,19 +195,18 @@ def verapdf(source):
             if check.get("status") != "failed":
                 raise ValueError("Pilot veraPDF detections cover failed check occurrences")
             findings += 1
-            detection = xv(root, "detection", {
+            detection = xv(report, "detection", {
                 "severity": "error", "code": code, qualified(XML, "id"): f"finding-{findings}",
             })
             xv(detection, "location", {"href": filename})
             xv(detection, "message", text=check.findtext("errorMessage"))
             extra = xv(detection, "supplemental")
-            od(extra, "check", {**check.attrib, "ruleRef": rule_id, "documentRef": "document-1"})
+            od(extra, "check", {**check.attrib, "ruleRef": rule_id, "documentRef": document_ref})
             context = check.findtext("context")
             if context is not None:
                 locations = object_locations(extra, PDF_CONTEXT_FORMAT, "occurrence")
                 od(locations, "objectLocation", {"path": context})
-    xv(root, "digest", {"valid": valid, "error-count": str(findings)})
-    return report_bytes(root)
+    return valid, findings
 
 
 def valitool_fields(parent, source, names):

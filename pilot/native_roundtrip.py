@@ -105,12 +105,17 @@ def mustang_native(source):
         scope = report.find("x:metadata/x:supplemental/o:checkScope", NS)
         kind = scope.attrib["name"]
         section = target if kind == "run" else add(target, kind, scope.findtext("o:embeddedReport", namespaces=NS))
+        mrr = report.find("x:metadata/x:supplemental[o:conformanceTarget]", NS) if kind == "pdf" else None
+        if mrr is not None:
+            section.append(restore_verapdf_mrr(report, mrr))
         details = scope.find("o:checkEvidence", NS)
         if details is not None:
             info(add(section, "info"), details)
         if scope.get("hasMessagesElement") == "true":
             messages = add(section, "messages")
             for finding in report.findall("x:detection", NS):
+                if mrr is not None and finding.find("x:supplemental/o:check[@ruleRef]", NS) is not None:
+                    continue
                 evidence = finding.find("x:supplemental/o:findingEvidence", NS)
                 add(messages, evidence.attrib["sourceLevel"], finding.findtext("x:message", namespaces=NS),
                     {key: value for key, value in evidence.attrib.items() if key not in {"sourceLevel", "locationKind"}})
@@ -122,8 +127,11 @@ def mustang_native(source):
 
 def verapdf_native(source):
     root = read_report(source)
-    meta = root.find("x:metadata", NS)
-    supplemental = meta.find("x:supplemental", NS)
+    return bytes_xml(restore_verapdf_mrr(root, root.find("x:metadata/x:supplemental", NS)))
+
+
+def restore_verapdf_mrr(report, supplemental):
+    meta = report.find("x:metadata", NS)
     target = ET.Element("report")
     builds = add(target, "buildInformation")
     for build in supplemental.findall("o:producerBuilds/o:build", NS):
@@ -145,8 +153,10 @@ def verapdf_native(source):
         for name, alias in RULE_NAMES.items():
             add(node, name, rule.findtext(f"o:{alias}", namespaces=NS))
         by_reference[rule.attrib[qualified(XML, "id")]] = node
-    for detection in root.findall("x:detection", NS):
-        check = detection.find("x:supplemental/o:check", NS)
+    for detection in report.findall("x:detection", NS):
+        check = detection.find("x:supplemental/o:check[@ruleRef]", NS)
+        if check is None:
+            continue
         node = add(by_reference[check.attrib["ruleRef"]], "check",
                    attributes={key: value for key, value in check.attrib.items()
                                if key not in {"ruleRef", "documentRef"}})
@@ -171,7 +181,7 @@ def verapdf_native(source):
         value, attributes = native_duration(child) if child.tag == DURATION else (child.text, child.attrib)
         add(summary, names[child.tag.removeprefix(qualified(ODAR, ""))], value, attributes)
     single_native_duration(summary, "duration")
-    return bytes_xml(target)
+    return target
 
 
 def valitool_pdf_locations(locations):
