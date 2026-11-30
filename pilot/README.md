@@ -40,7 +40,7 @@ The main verifier replays the checked-in captures without the validator dependen
 
 The [synthetic XML order](fixtures/purchase-order.xml) uses a small demo vocabulary. The [executable check](purchase_order.py) evaluates whether each line amount equals quantity multiplied by unit price. The first line passes. The second reports EUR 12.00 where EUR 13.50 is expected.
 
-The ODAR round trip preserves the document reference and SHA-256, the single-rule check scope and completed/failed state, the technical digest, rule code, severity, message and XPath. The verifier also checks that the finding clears when the line amount is corrected. Open **XML purchase order** from the Pages introduction to view the input and both report representations.
+The ODAR round trip preserves the document reference and SHA-256, the single-rule check scope and completed/failed state, the technical digest, rule code, severity, message and XPath. The verifier also checks that the finding clears when the line amount is corrected. Open **XML purchase order** from the Pages introduction to select the failing amount or XPath and highlight its counterpart. The page also shows the ODAR JSON.
 
 ## Shared report renderer
 

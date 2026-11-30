@@ -2,11 +2,9 @@
 
 from decimal import Decimal
 from hashlib import sha256
-from html import escape
 from xml.etree import ElementTree as ET
 
 from adapters import XML, XVRL, artifact_hash, od, qualified, report_bytes, xv
-from binding import from_xml, to_json
 from execution import Execution
 
 FIXTURE = "purchase-order.xml"
@@ -43,31 +41,3 @@ def purchase_order_report(source):
                                "subjectRefs": "input", **execution.attributes()})
     xv(root, "digest", {"valid": execution.digest()})
     return report_bytes(root)
-
-
-def purchase_order_page_body(source):
-    xml = purchase_order_report(source)
-    report = ET.fromstring(xml)
-    finding, = report.findall(qualified(XVRL, "detection"))
-    xpath = finding.find(qualified(XVRL, "location")).attrib["xpath"]
-    message = finding.findtext(qualified(XVRL, "message"))
-    ET.indent(report)
-    examples = (
-        ("Original order XML", source.decode("utf-8")),
-        ("ODAR XML", ET.tostring(report, encoding="unicode")),
-        ("ODAR JSON", to_json(from_xml(xml))),
-    )
-    panels = "".join(
-        f'<details><summary>{label}</summary><pre><code>{escape(content)}</code></pre></details>'
-        for label, content in examples
-    )
-    return (
-        '<main class="index"><article class="site-intro"><h1>XML purchase order</h1>'
-        '<p>This synthetic non-invoice example checks one business rule across all order lines. '
-        f'{RULE_DESCRIPTION}</p>'
-        f'<p>The check completed with one error. Rule <code>{RULE}</code> points to '
-        f'<code>{escape(xpath)}</code>. {escape(message)}</p>'
-        '<p>The XML and JSON round trip retains the document reference and SHA-256 hash, '
-        'the check scope and outcome, and the finding code, severity, message and XPath.</p>'
-        f'{panels}</article></main>'
-    )

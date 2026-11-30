@@ -9,12 +9,12 @@ from xml.dom import Node
 from xml.sax.saxutils import escape
 
 from adapters import CVR, ODAR, VALITOOL, XML, XVRL, kosit, source_tree, valitool, verapdf
-from binding import parse_xml
+from binding import from_xml, parse_xml, to_json
 from comparison_links import correspondences
 from comparison_notes import notes_for, odar_notes, section_notes
 from layered import layered
 from mustang import mustang
-from purchase_order import FIXTURE as ORDER_FIXTURE, purchase_order_page_body
+from purchase_order import FIXTURE as ORDER_FIXTURE, RULE_DESCRIPTION, purchase_order_report
 from report_version import PROFILE_VERSION, read_report
 from shared_schematron import encode_odar, kosit_report
 
@@ -237,7 +237,65 @@ def page(title, css, body, *, site_root="../", section="comparisons"):
 """
 
 
-def comparison_page(groups, title, css, script, producer=None):
+def purchase_order_page(source, css, script):
+    order = source_tree(source)
+    wire = purchase_order_report(source)
+    report = read_report(wire)
+    left, left_ids, left_xml = flatten(order, source)
+    right, right_ids, right_xml = flatten(report, wire)
+    document = report.find(f"{{{XVRL}}}metadata/{{{XVRL}}}document")
+    finding, = report.findall(f"{{{XVRL}}}detection")
+    location = finding.find(f"{{{XVRL}}}location")
+    message = finding.find(f"{{{XVRL}}}message")
+    xpath = location.attrib["xpath"]
+    line_path, _, _ = xpath.rpartition("/")
+    line = order.find("." + line_path.removeprefix("/Order"))
+    amount = order.find("." + xpath.removeprefix("/Order"))
+    mapping_notes = {
+        "Document": {
+            "title": "Evaluated order", "native": "/Order",
+            "odar": "xvrl:metadata/xvrl:document/@href", "modelIds": ["BT-ODAR-10"],
+            "remark": "The document locator identifies the input. A line without a reported finding maps at document scope.",
+        },
+        "Finding": {
+            "title": "Line amount check", "native": xpath,
+            "odar": "xvrl:detection/xvrl:location/@xpath", "modelIds": ["BT-ODAR-195"],
+            "remark": RULE_DESCRIPTION,
+        },
+    }
+    for original, target, note, attribute in (
+        (order, report, "Document", None),
+        (order, document, "Document", "href"),
+        (line, finding, "Finding", "code"),
+        (amount, location, "Finding", "xpath"),
+        (amount, message, "Finding", None),
+    ):
+        left_index, right_index = left_ids[original], right_ids[target]
+        left[left_index]["links"].append(right_index)
+        right[right_index]["links"].append(left_index)
+        left[left_index]["notes"] = right[right_index]["notes"] = [note]
+        if attribute:
+            left[left_index].setdefault("targetAttributes", {})[right_index] = attribute
+            right[right_index]["attributeSources"] = {attribute: [left_index]}
+
+    label = "Line amount check"
+    case = {
+        "title": label, "stem": "purchase-order", "source": left, "odar": right,
+        "sourceLines": left_xml, "odarLines": right_xml, "mappingNotes": mapping_notes,
+        "sourceXml": source.decode("utf-8"), "odarXml": wire.decode("utf-8"),
+    }
+    intro = (
+        f"{RULE_DESCRIPTION} Select an XML entry on either side to follow its mapping. "
+        "The report has a finding for the second line."
+    )
+    extra = ('<details class="site-intro"><summary>ODAR JSON</summary><pre><code>'
+             + html.escape(to_json(from_xml(wire))) + '</code></pre></details>')
+    return comparison_page({"Purchase order": [case]}, "XML purchase order", css, script,
+                           source_label="Original order XML", intro=intro, extra=extra)
+
+
+def comparison_page(groups, title, css, script, producer=None, *, source_label="Original report",
+                    intro="Choose an XML element to highlight its counterpart and read the mapping notes.", extra=""):
     cases = []
     options = []
     for label, group in groups.items():
@@ -254,7 +312,7 @@ def comparison_page(groups, title, css, script, producer=None):
 {navigation(producer) if producer else ""}
 <header class="intro">
 <div><h1>{html.escape(title)}</h1>
-<p>Choose an XML element to highlight its counterpart and read the mapping notes.</p></div>
+<p>{html.escape(intro)}</p></div>
 <label for="case">Pilot case <select id="case">{"".join(options)}</select></label>
 </header>
 <div class="inspection">
@@ -267,8 +325,8 @@ def comparison_page(groups, title, css, script, producer=None):
 </div>
 <div class="panes">
 <section class="pane" aria-labelledby="source-title">
-<header><h2 id="source-title">Original report</h2><button type="button" data-download="source">Save XML</button></header>
-<div id="source" class="tree" aria-label="Original report entries"></div>
+<header><h2 id="source-title">{html.escape(source_label)}</h2><button type="button" data-download="source">Save XML</button></header>
+<div id="source" class="tree" aria-label="{html.escape(source_label)} entries"></div>
 </section>
 <section class="pane" aria-labelledby="odar-title">
 <header><h2 id="odar-title">ODAR report <small>profile {PROFILE_VERSION}</small></h2>
@@ -276,6 +334,7 @@ def comparison_page(groups, title, css, script, producer=None):
 <div id="odar" class="tree" aria-label="ODAR report entries"></div>
 </section>
 </div>
+{extra}
 </main>
 <script id="report-data" type="application/json">{data}</script>
 <script>{script}</script>
@@ -304,7 +363,7 @@ Select either side to follow field and scope mappings.</p></div></header>
     build_model_page(output / "model.html", css, terms)
     order = (PILOT / "fixtures" / ORDER_FIXTURE).read_bytes()
     output.joinpath("purchase-order.html").write_text(
-        page("XML purchase order", css, purchase_order_page_body(order)), encoding="utf-8", newline="\n",
+        purchase_order_page(order, css, script), encoding="utf-8", newline="\n",
     )
     build_three_way(output / "three-way.html", css, terms)
     groups = {}

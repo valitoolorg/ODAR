@@ -7,7 +7,7 @@ const noteTitle = document.querySelector("#mapping-notes-title");
 const noteItems = document.querySelector("#mapping-note-items");
 const trees = { source: document.querySelector("#source"), odar: document.querySelector("#odar") };
 const entries = { source: [], odar: [] };
-const labels = { source: "original report", odar: "ODAR report" };
+const labels = { source: document.querySelector("#source-title").textContent.toLowerCase(), odar: "ODAR report" };
 let activeCase = cases[0];
 
 function rowButton(side, line) {
