@@ -11,6 +11,7 @@ from binding import from_xml
 from finding_evidence import source_finding
 from layered import json_as_native, layered, run_validity
 from mustang import mustang
+from native_roundtrip import mustang_native
 from render_matrix import summary_report
 from validation_duration import DURATION, native_duration
 from vocabulary import CHECK_EVIDENCE_NAMES, LAYERED_NAMES
@@ -148,9 +149,17 @@ def verify_phorm(source, profile, case):
                native.findtext("result/item/exception/stackTrace"), "Diagnostic stack text changed")
 
 
+def verify_mustang_pdf_tool_hint(native, root):
+    hint_path = ".//o:checkScope[@name='pdf']/o:checkEvidence/o:pdfGenerationToolHint"
+    expected = native.findtext("pdf/info/signature")
+    expect(root.findtext(hint_path, namespaces=NS) == expected, "Mustang PDF generation tool hint changed")
+    expect(root.find(".//o:signatureResult", NS) is None, "Mustang PDF generator hint became a signature result")
+
+
 def verify_mustang(source, profile, case):
     native = ET.fromstring(source)
     root = ET.fromstring(profile)
+    verify_mustang_pdf_tool_hint(native, root)
     expect(all("mustang" not in node.tag.rsplit("}", 1)[-1].casefold() for node in root.iter()),
            "Producer names belong in metadata values, never in report element names")
     run = root.find(".//o:runEvidence", NS)
@@ -200,6 +209,11 @@ def verify_mustang(source, profile, case):
                "Mustang aggregate claim was conflated with failed carrier")
         expect((validity(scopes["pdf"]), validity(scopes["xml"])) == ("false", "true"),
                "Hybrid scoped conformance changed")
+        legacy = scopes["pdf"].find(".//o:pdfGenerationToolHint", NS)
+        legacy.tag = qualified(ODAR, "signatureResult")
+        restored = ET.fromstring(mustang_native(ET.tostring(root)))
+        expect(restored.findtext("pdf/info/signature") == native.findtext("pdf/info/signature"),
+               "Legacy ODAR generator hint could not be exported to Mustang XML")
     elif case == "xml":
         expect(validity(root) == "true" and set(scopes) == {"xml"},
                "Standalone XML should have no inferred carrier result")
@@ -213,6 +227,7 @@ def verify_mustang(source, profile, case):
 def verify_mustang_embedded_mrr(source, profile, case):
     native = ET.fromstring(source)
     root = ET.fromstring(profile)
+    verify_mustang_pdf_tool_hint(native, root)
     expect(case["document"] == native.get("filename")
            and case["sha256"] == "30b44b5ba1a0b38b8871c9bde2154bb3bdebc7b4a6f43d4579a5d46bf5634957",
            "The Phorm comparison uses a different input PDF")

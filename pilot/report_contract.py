@@ -12,7 +12,7 @@ ODAR_ELEMENTS = frozenset("""
     envelopeFinding executionCoverage findingEvidence identifiers intakeDecision locationSet objectLocation
     primaryValidationOutcomeCode producerBuilds profileSelection relatedTerms reportMetadataEvidence
     rule ruleLabel ruleLocation ruleResults ruleset runEvidence serviceInvocation sourceEvidence
-    sourceFindings sourceOutcome sourceReport validationDurationMillis
+    signatureResult sourceFindings sourceOutcome sourceReport validationDurationMillis
 """.split()).union(*(binding.values() for binding in NATIVE_BINDINGS))
 
 CVR_NAMESPACE = "urn:conformatron:cvr:draft"

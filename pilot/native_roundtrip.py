@@ -93,9 +93,13 @@ def mustang_native(source):
     target = ET.Element("validation", {key: value for key, value in run.attrib.items()
                                        if key not in {"sourceStatus", "payloadCoverage"}})
     names = {alias: name for name, alias in CHECK_EVIDENCE_NAMES.items()}
+    # Earlier Mustang ODAR captures stored the generator hint under this name.
+    names["signatureResult"] = "signature"
 
     def info(parent, source):
         for node in source:
+            if node.tag == qualified(ODAR, "signatureResult") and source.find("o:pdfGenerationToolHint", NS) is not None:
+                continue
             name = names[node.tag.removeprefix(qualified(ODAR, ""))]
             value, attributes = native_duration(node) if node.tag == DURATION else (node.text, node.attrib)
             info(add(parent, name, value, attributes), node)
